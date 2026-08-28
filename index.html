@@ -805,6 +805,8 @@ ebitData.forEach((v,i) => {
 
 // ========== GLOSSARY ==========
 let activeGlossary = null;
+let activeGlossaryInv = null;
+let activeGlossaryCxc = null;
 const glossaryData = {
   ventas: {
     icon: '💵',
@@ -839,6 +841,7 @@ const glossaryData = {
 };
 
 function showGlossary(term){
+  playSound('click');
   const panel = document.getElementById('glossary-panel');
   const allItems = document.querySelectorAll('.fv-item.clickable');
 
@@ -878,6 +881,8 @@ function hideGlossary(){
   allItems.forEach(item => item.classList.remove('active'));
   panel.classList.remove('show');
   activeGlossary = null;
+  hideGlossaryInv();
+  hideGlossaryCxc();
 }
 
 // ========== ROTATION STATIC GRID ==========
@@ -1490,6 +1495,10 @@ const glosarioInv = {
 
 function showGlossaryInv(term){
   playSound('click');
+  if(activeGlossaryInv === term){
+    hideGlossaryInv();
+    return;
+  }
   const data = glosarioInv[term];
   if(!data) return;
   const panel = document.getElementById('glossary-panel-inv');
@@ -1499,6 +1508,13 @@ function showGlossaryInv(term){
     <div class="gp-section"><div class="gp-label">Explicación sencilla</div><div class="gp-text">${data.simple}</div></div>
   `;
   panel.classList.add('show');
+  activeGlossaryInv = term;
+}
+
+function hideGlossaryInv(){
+  const panel = document.getElementById('glossary-panel-inv');
+  panel.classList.remove('show');
+  activeGlossaryInv = null;
 }
 
 // ========== GLOSSARY DATA — CxC ==========
@@ -1531,6 +1547,10 @@ const glosarioCxc = {
 
 function showGlossaryCxc(term){
   playSound('click');
+  if(activeGlossaryCxc === term){
+    hideGlossaryCxc();
+    return;
+  }
   const data = glosarioCxc[term];
   if(!data) return;
   const panel = document.getElementById('glossary-panel-cxc');
@@ -1540,6 +1560,13 @@ function showGlossaryCxc(term){
     <div class="gp-section"><div class="gp-label">Explicación sencilla</div><div class="gp-text">${data.simple}</div></div>
   `;
   panel.classList.add('show');
+  activeGlossaryCxc = term;
+}
+
+function hideGlossaryCxc(){
+  const panel = document.getElementById('glossary-panel-cxc');
+  panel.classList.remove('show');
+  activeGlossaryCxc = null;
 }
 
 // ========== INIT ==========
