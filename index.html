@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tenpomatic — Simulación Gerencial</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --bg:#0a1f33; --panel:#10304d; --panel-2:#133a5e; --line:#23557f;
+    --ink:#e8eef3; --ink-dim:#9fb6c9; --teal:#2fd9c4; --amber:#ffb84d;
+    --red:#ff6b6b; --green:#6bdc8c; --radius:14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background: radial-gradient(1200px 600px at 10% -10%,#123a5e 0%,transparent 60%),
+                radial-gradient(900px 500px at 110% 10%,#0f2c47 0%,transparent 55%), var(--bg);
+    color:var(--ink); font-family:'IBM Plex Sans',sans-serif; line-height:1.5;
+    min-height:100vh; padding-bottom:40px;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,31,51,.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); padding:0 18px;
+  }
+  .header-inner{
+    max-width:800px; margin:0 auto;
+    display:flex; align-items:center; gap:16px; padding:10px 0;
+  }
+  .logo-img{height:44px; width:auto; border-radius:4px;}
+  .header-title{
+    font-family:'Barlow Condensed',sans-serif; font-weight:700;
+    font-size:16px; color:var(--ink-dim); letter-spacing:.02em;
+  }
+  .header-title span{color:var(--teal);}
+
+  /* TABS */
+  .tabs-bar{
+    display:flex; gap:4px; margin-left:auto; background:var(--panel);
+    border-radius:10px; padding:3px;
+  }
+  .tab-btn{
+    font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:13px;
+    color:var(--ink-dim); background:transparent; border:none;
+    padding:8px 16px; border-radius:8px; cursor:pointer; transition:all .2s;
+    white-space:nowrap;
+  }
+  .tab-btn:hover{color:var(--ink);}
+  .tab-btn.active{background:var(--teal); color:#0a1f33;}
+
+  /* ===== SCREENS ===== */
+  .tab-content{display:none; max-width:800px; margin:0 auto; padding:28px 18px 60px;}
+  .tab-content.active{display:block; animation:fadeUp .4s ease;}
+
+  /* COMMON */
+  .sec-label{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px;
+    color:var(--amber); letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px;
+  }
+  h1{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:clamp(28px,7vw,40px); line-height:1.05; margin:6px 0 8px;}
+  h1 span{color:var(--teal);}
+  h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:24px; margin:0 0 8px;}
+  p.body{color:var(--ink-dim); font-size:15px; max-width:56ch;}
+
+  /* FORMULA */
+  .formula{
+    font-family:'IBM Plex Mono',monospace; background:var(--panel);
+    border:1px solid var(--line); border-left:3px solid var(--teal);
+    border-radius:10px; padding:12px 14px; margin:14px 0;
+    font-size:13px; color:var(--ink); overflow-x:auto; white-space:nowrap;
+  }
+  .formula.amber{border-left-color:var(--amber);}
+
+  /* CARD */
+  .card{
+    background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px; margin-top:16px;
+  }
+  .card h3{
+    font-family:'Barlow Condensed',sans-serif; font-size:17px;
+    margin:0 0 10px; font-weight:700; color:var(--teal);
+  }
+
+  /* METRIC CARDS */
+  .metrics-row{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0;}
+  .metric-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:16px; text-align:center; transition:all .25s;
+  }
+  .metric-card:hover{border-color:var(--teal); transform:translateY(-2px);}
+  .metric-card .m-icon{font-size:24px; margin-bottom:6px;}
+  .metric-card .m-value{
+    font-family:'IBM Plex Mono',monospace; font-size:26px;
+    font-weight:700; color:var(--teal); font-variant-numeric:tabular-nums;
+  }
+  .metric-card .m-value.neg{color:var(--red);}
+  .metric-card .m-value.green{color:var(--green);}
+  .metric-card .m-label{font-size:12px; color:var(--ink-dim); margin-top:4px;}
+
+  /* FORMULA VISUAL */
+  .formula-visual{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:18px 0; padding:16px; background:var(--panel);
+    border:1px solid var(--line); border-radius:var(--radius);
+  }
+  .fv-item{
+    text-align:center; padding:10px 14px; background:var(--panel-2);
+    border-radius:10px; border:1px solid var(--line); min-width:90px;
+  }
+  .fv-item .fv-val{
+    font-family:'IBM Plex Mono',monospace; font-size:16px;
+    font-weight:700; color:var(--ink);
+  }
+  .fv-item .fv-lbl{font-size:11px; color:var(--ink-dim); margin-top:2px;}
+  .fv-arrow{font-size:18px; color:var(--amber); flex-shrink:0;}
+  .fv-item.result{border-color:var(--teal); background:rgba(47,217,196,.08);}
+  .fv-item.result .fv-val{color:var(--teal);}
+  .fv-item.result.neg{border-color:var(--red); background:rgba(255,107,107,.08);}
+  .fv-item.result.neg .fv-val{color:var(--red);}
+
+  /* GLOSSARY */
+  .fv-item.clickable{cursor:pointer; transition:all .25s; position:relative;}
+  .fv-item.clickable:hover{border-color:var(--teal); transform:translateY(-3px); box-shadow:0 4px 16px rgba(47,217,196,.2);}
+  .fv-item.clickable.active{
+    border-color:var(--teal); transform:translateY(-3px);
+    box-shadow:0 0 20px rgba(47,217,196,.35), 0 0 40px rgba(47,217,196,.15);
+  }
+  .fv-item.clickable.active .fv-val{color:var(--teal);}
+  .fv-item.clickable.active .fv-lbl{color:var(--ink);}
+  .fv-item.result.clickable.active{
+    border-color:var(--amber);
+    box-shadow:0 0 20px rgba(255,184,77,.35), 0 0 40px rgba(255,184,77,.15);
+  }
+  .fv-item.result.clickable.active .fv-val{color:var(--amber);}
+
+  .glossary-panel{
+    max-height:0; overflow:hidden; transition:max-height .4s ease, padding .3s ease, opacity .3s ease;
+    opacity:0; margin:0 16px; background:var(--panel-2); border:1px solid var(--line);
+    border-radius:0 0 12px 12px; border-top:none;
+  }
+  .glossary-panel.show{max-height:300px; opacity:1; padding:20px; margin-top:-2px;}
+  .glossary-panel .gp-title{
+    font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700;
+    color:var(--teal); margin-bottom:12px; display:flex; align-items:center; gap:8px;
+  }
+  .glossary-panel .gp-title .gp-icon{font-size:20px;}
+  .glossary-panel .gp-section{margin-bottom:10px;}
+  .glossary-panel .gp-section:last-child{margin-bottom:0;}
+  .glossary-panel .gp-label{
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--amber); letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px;
+  }
+  .glossary-panel .gp-text{font-size:14px; color:var(--ink-dim); line-height:1.6;}
+  .glossary-panel .gp-text strong{color:var(--ink);}
+
+  /* BARS */
+  .bars{display:flex; align-items:flex-end; gap:6px; height:130px; margin:18px 0 6px; padding:0 2px;}
+  .bar-col{flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;}
+  .bar{
+    width:100%; border-radius:4px 4px 0 0; background:var(--teal);
+    transition:height .6s cubic-bezier(.22,1,.36,1);
+  }
+  .bar.neg{background:var(--red);}
+  .bar-lbl{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-dim);}
+  .bar-val{
+    font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--ink-dim);
+    opacity:0; transition:opacity .2s;
+  }
+  .bar-col:hover .bar-val{opacity:1;}
+
+  /* INSIGHT CARD */
+  .insight{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--amber);
+    border-radius:var(--radius); padding:16px 18px; margin-top:16px;
+  }
+  .insight .i-icon{font-size:24px; flex-shrink:0;}
+  .insight .i-text{font-size:14px; color:var(--ink-dim);}
+  .insight .i-text strong{color:var(--ink);}
+
+  /* PIE CHART */
+  .pie-wrap{display:flex; align-items:center; gap:24px; margin:18px 0; flex-wrap:wrap;}
+  .pie{
+    width:160px; height:160px; border-radius:50%; flex-shrink:0;
+    background:conic-gradient(var(--green) 0% 90%, var(--amber) 90% 97%, var(--red) 97% 100%);
+    position:relative; transition:transform .4s;
+  }
+  .pie:hover{transform:scale(1.04);}
+  .pie::after{
+    content:''; position:absolute; inset:30px; border-radius:50%;
+    background:var(--panel); display:flex; align-items:center; justify-content:center;
+  }
+  .pie-center{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    z-index:1; font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600;
+  }
+  .pie-legend{display:flex; flex-direction:column; gap:8px;}
+  .pie-legend-item{display:flex; align-items:center; gap:8px; font-size:13px;}
+  .pie-dot{width:12px; height:12px; border-radius:3px; flex-shrink:0;}
+
+  /* WORKER GRID */
+  .worker-grid{display:grid; grid-template-columns:repeat(10,1fr); gap:5px; margin:14px 0;}
+  .worker{
+    aspect-ratio:1; border-radius:5px; background:var(--teal);
+    transition:all .35s; display:flex; align-items:center; justify-content:center; font-size:10px;
+  }
+  .worker.gone{background:transparent; border:1px dashed var(--line); opacity:.3;}
+
+  /* ===== GAME STYLES ===== */
+  .game-screen{padding:28px 18px 60px; max-width:700px; margin:0 auto;}
+  .game-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 0; border-bottom:1px solid var(--line); margin-bottom:20px;
+  }
+  .game-header .back{cursor:pointer; color:var(--ink-dim); font-size:14px; transition:color .2s;}
+  .game-header .back:hover{color:var(--teal);}
+  .game-header .round-label{
+    font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:var(--amber); letter-spacing:.08em; text-transform:uppercase;
+  }
+  .game-header .stars{font-size:20px;}
+
+  /* CALCULATOR */
+  .field{margin-bottom:14px;}
+  .field label{
+    display:flex; justify-content:space-between;
+    font-size:13px; color:var(--ink-dim); margin-bottom:5px;
+  }
+  .field label .val{font-family:'IBM Plex Mono',monospace; color:var(--ink); font-weight:600;}
+  input[type=range]{width:100%; accent-color:var(--teal); height:4px;}
+  .readout{
+    margin-top:16px; display:flex; align-items:baseline; justify-content:space-between;
+    background:var(--panel-2); border:1px solid var(--line);
+    border-radius:10px; padding:14px 16px;
+  }
+  .readout .rlabel{font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.08em;}
+  .readout .rval{
+    font-family:'IBM Plex Mono',monospace; font-size:28px;
+    font-weight:600; color:var(--teal); font-variant-numeric:tabular-nums;
+  }
+  .readout .rval.neg{color:var(--red);}
+
+  .target-bar{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:8px;
+    padding:10px 14px; margin:10px 0; display:flex; justify-content:space-between; align-items:center;
+  }
+  .target-bar .tlabel{font-size:13px; color:var(--ink-dim);}
+  .target-bar .tval{font-family:'IBM Plex Mono',monospace; font-size:14px; font-weight:600;}
+  .target-bar .tval.ok{color:var(--green);}
+  .target-bar .tval.fail{color:var(--red);}
+
+  /* HIRE SELECTOR */
+  .hire-selector{
+    display:flex; align-items:center; gap:14px; margin:14px 0;
+    background:var(--panel-2); border:1px solid var(--line);
+    border-radius:10px; padding:14px 16px;
+  }
+  .hire-selector .hlabel{font-size:14px; color:var(--ink-dim); flex:1;}
+  .hire-selector .hval{
+    font-family:'IBM Plex Mono',monospace; font-size:22px;
+    font-weight:700; color:var(--amber); min-width:32px; text-align:center;
+  }
+  .hire-btn{
+    width:36px; height:36px; border-radius:8px; border:1px solid var(--line);
+    background:var(--panel); color:var(--ink); font-size:18px;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:all .15s;
+  }
+  .hire-btn:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-block; font-family:'IBM Plex Sans',sans-serif;
+    font-weight:600; font-size:14px; color:#0a1f33;
+    background:var(--amber); border:none; border-radius:9px;
+    padding:11px 20px; cursor:pointer; transition:transform .12s, filter .12s;
+  }
+  .btn:hover{filter:brightness(1.08);}
+  .btn:active{transform:scale(.97);}
+  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line);}
+  .btn.teal{background:var(--teal); color:#0a1f33;}
+  .btn:disabled{opacity:.4; cursor:default; filter:none; transform:none;}
+
+  /* QUIZ */
+  .q-text{font-size:16px; font-weight:500; margin-bottom:14px;}
+  .opt{
+    display:block; width:100%; text-align:left;
+    background:var(--panel-2); border:1px solid var(--line); color:var(--ink);
+    border-radius:9px; padding:12px 14px; margin-bottom:9px;
+    font-family:'IBM Plex Sans',sans-serif; font-size:14px;
+    cursor:pointer; transition:.15s;
+  }
+  .opt:hover{border-color:var(--teal);}
+  .opt.correct{background:rgba(107,220,140,0.15); border-color:var(--green); color:var(--green);}
+  .opt.wrong{background:rgba(255,107,107,0.15); border-color:var(--red); color:var(--red);}
+  .opt[disabled]{cursor:default;}
+  .explain{
+    font-size:13px; color:var(--ink-dim); margin-top:10px;
+    padding-top:10px; border-top:1px dashed var(--line); display:none;
+  }
+  .explain.show{display:block;}
+
+  .log{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-dim);
+    margin-top:12px; min-height:20px;
+  }
+  .log b{color:var(--amber);}
+
+  /* MENU CARDS */
+  .menu-grid{display:flex; flex-direction:column; gap:12px; margin:18px 0;}
+  .menu-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; cursor:pointer; transition:all .2s; display:flex; align-items:center; gap:14px;
+  }
+  .menu-card:hover{border-color:var(--teal); transform:translateY(-2px);}
+  .menu-card .icon{font-size:28px; flex-shrink:0;}
+  .menu-card .info h3{
+    font-family:'Barlow Condensed',sans-serif; font-size:17px; font-weight:700;
+    color:var(--teal); margin:0 0 3px;
+  }
+  .menu-card .info p{color:var(--ink-dim); font-size:13px; margin:0;}
+  .menu-card .star-badge{margin-left:auto; font-size:18px; flex-shrink:0;}
+  .menu-card.completed{border-color:var(--green);}
+
+  /* NAME INPUT */
+  .name-section{text-align:center; margin:18px 0;}
+  .name-section input{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:9px;
+    color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:15px;
+    padding:10px 16px; width:260px; text-align:center; outline:none;
+  }
+  .name-section input:focus{border-color:var(--teal);}
+  .name-section input::placeholder{color:var(--ink-dim);}
+
+  /* LEADERBOARD */
+  .leaderboard{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; margin-top:20px;
+  }
+  .leaderboard h3{
+    font-family:'Barlow Condensed',sans-serif; font-size:17px; font-weight:700;
+    color:var(--amber); margin:0 0 12px;
+  }
+  .lb-entry{
+    display:flex; align-items:center; gap:10px; padding:7px 0;
+    border-bottom:1px solid rgba(255,255,255,.06); font-size:13px;
+  }
+  .lb-entry:last-child{border-bottom:none;}
+  .lb-rank{font-family:'IBM Plex Mono',monospace; color:var(--amber); font-weight:600; width:24px;}
+  .lb-name{flex:1; color:var(--ink);}
+  .lb-stars{font-size:15px;}
+  .lb-empty{color:var(--ink-dim); font-size:13px; text-align:center; padding:14px 0;}
+
+  /* RESULT OVERLAY */
+  .result-overlay{
+    position:fixed; inset:0; background:rgba(10,31,51,.92);
+    display:none; align-items:center; justify-content:center;
+    z-index:100; backdrop-filter:blur(6px);
+  }
+  .result-overlay.show{display:flex;}
+  .result-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px 28px; text-align:center; max-width:380px; width:90%;
+    animation:slideUp .4s ease;
+  }
+  .result-box .big-emoji{font-size:52px; margin-bottom:10px;}
+  .result-box .result-title{
+    font-family:'Barlow Condensed',sans-serif; font-size:26px;
+    font-weight:800; margin:0 0 6px;
+  }
+  .result-box .result-msg{color:var(--ink-dim); font-size:14px; margin-bottom:18px;}
+  .result-box .result-stars{font-size:32px; margin-bottom:14px;}
+
+  /* ANIMATIONS */
+  @keyframes fadeUp{from{opacity:0; transform:translateY(16px);}to{opacity:1; transform:none;}}
+  @keyframes slideUp{from{opacity:0; transform:translateY(20px);}to{opacity:1; transform:none;}}
+  @keyframes popIn{0%{transform:scale(0);}50%{transform:scale(1.2);}100%{transform:scale(1);}}
+  @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.04);}}
+  @keyframes countUp{from{opacity:0.5;}to{opacity:1;}}
+  .shake{animation:shake .3s ease;}
+
+  footer{
+    text-align:center; color:var(--ink-dim); font-size:11.5px;
+    font-family:'IBM Plex Mono',monospace; padding-top:20px;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width:600px){
+    .metrics-row{grid-template-columns:1fr;}
+    .formula-visual{flex-direction:column; align-items:stretch;}
+    .fv-arrow{transform:rotate(90deg); text-align:center;}
+    .pie-wrap{justify-content:center;}
+    .tabs-bar{gap:2px;}
+    .tab-btn{padding:6px 10px; font-size:12px;}
+    .header-title{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="header-inner">
+    <img src="logo.png" alt="UNIMINUTO" class="logo-img">
+    <div class="header-title">Simulación Gerencial — <span>Tenpomatic</span></div>
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchTab('ebit')">📊 EBIT</button>
+      <button class="tab-btn" onclick="switchTab('rotacion')">👷 Rotación Personal</button>
+      <button class="tab-btn" onclick="switchTab('inventarios')">📦 Inventarios</button>
+      <button class="tab-btn" onclick="switchTab('cxc')">💳 CxC</button>
+      <button class="tab-btn" onclick="switchTab('jugar')">🎮 Jugar</button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== TAB: EBIT ========== -->
+<div class="tab-content active" id="tab-ebit">
+  <div class="sec-label">Indicador 01</div>
+  <h1>¿Qué es el <span>EBIT</span>?</h1>
+  <p class="body"><strong>Earnings Before Interest and Taxes</strong> — Utilidad antes de intereses e impuestos. Mide qué tan bien funciona el negocio en sí, sin mezclar deuda ni impuestos. En Tenpomatic aparece como <strong>"Utilidad Operativa"</strong>.</p>
+
+  <div class="metrics-row">
+    <div class="metric-card" data-count="18181" data-prefix="$" data-suffix="">
+      <div class="m-icon">💰</div>
+      <div class="m-value" id="mc-ebit">$0</div>
+      <div class="m-label">EBIT Trimestre 8</div>
+    </div>
+    <div class="metric-card" data-count="67807" data-prefix="$" data-suffix="">
+      <div class="m-icon">📈</div>
+      <div class="m-value green" id="mc-best">$0</div>
+      <div class="m-label">Mejor trimestre (T4)</div>
+    </div>
+    <div class="metric-card" data-count="-78573" data-prefix="$" data-suffix="">
+      <div class="m-icon">📉</div>
+      <div class="m-value neg" id="mc-worst">$0</div>
+      <div class="m-label">Peor trimestre (T7)</div>
+    </div>
+  </div>
+
+  <h2>Fórmula visual</h2>
+  <div class="formula-visual" style="border-radius:12px 12px 0 0;">
+    <div class="fv-item clickable" data-term="ventas" onclick="showGlossary('ventas')"><div class="fv-val">$622,160</div><div class="fv-lbl">Ventas Netas</div></div>
+    <div class="fv-arrow">−</div>
+    <div class="fv-item clickable" data-term="costos" onclick="showGlossary('costos')"><div class="fv-val">$420,633</div><div class="fv-lbl">Costo Productos</div></div>
+    <div class="fv-arrow">−</div>
+    <div class="fv-item clickable" data-term="admin" onclick="showGlossary('admin')"><div class="fv-val">$137,500</div><div class="fv-lbl">Gastos Admin</div></div>
+    <div class="fv-arrow">−</div>
+    <div class="fv-item clickable" data-term="almacen" onclick="showGlossary('almacen')"><div class="fv-val">$45,846</div><div class="fv-lbl">Gastos Almacén</div></div>
+    <div class="fv-arrow">=</div>
+    <div class="fv-item result clickable" data-term="ebit" onclick="showGlossary('ebit')"><div class="fv-val">$18,181</div><div class="fv-lbl">EBIT</div></div>
+  </div>
+  <div class="glossary-panel" id="glossary-panel"></div>
+
+  <h2>Tendencia EBIT — Trimestres 1 al 8</h2>
+  <div class="card">
+    <div class="bars" id="ebit-bars"></div>
+    <p class="body" style="font-size:13px; margin-top:4px;">T3 y T7 muestran EBIT negativo — la empresa perdió dinero incluso antes de intereses e impuestos.</p>
+  </div>
+
+  <div class="insight">
+    <div class="i-icon">💡</div>
+    <div class="i-text"><strong>¿Por qué importa el EBIT?</strong> Permite comparar empresas sin que la deuda o impuestos distorsionen la foto. Dos negocios iguales con distinta deuda tendrán distinta Utilidad Neta, pero el <strong>mismo EBIT</strong>.</div>
+  </div>
+</div>
+
+<!-- ========== TAB: ROTACION ========== -->
+<div class="tab-content" id="tab-rotacion">
+  <div class="sec-label">Indicador 02</div>
+  <h1>¿Qué es la <span>Rotación</span> de Personal?</h1>
+  <p class="body">Es la tasa a la que los obreros abandonan la empresa cada trimestre — voluntariamente. Si no se contratan suficientes reemplazos, las cuadrillas quedan incompletas y baja la producción.</p>
+  <p class="body" style="font-size:13px; margin-top:8px; color:var(--ink-dim);">📌 <strong>Nota de alcance:</strong> el manual Tenpomatic no define rotación de inventarios ni de cartera — el único indicador de "rotación" que contempla es el de <strong>personal</strong>, y es el que se desarrolla en esta sección.</p>
+
+  <div class="metrics-row">
+    <div class="metric-card" data-count="55" data-prefix="" data-suffix="">
+      <div class="m-icon">👷</div>
+      <div class="m-value" id="mc-workers">0</div>
+      <div class="m-label">Obreros Área 1 (T8)</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-icon">🔄</div>
+      <div class="m-value">1/20</div>
+      <div class="m-label">Rotación normal</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-icon">🎲</div>
+      <div class="m-value">3%</div>
+      <div class="m-label">Prob. perder +2</div>
+    </div>
+  </div>
+
+  <h2>Fórmula de rotación</h2>
+  <div class="formula amber">Rotación normal = 1 obrero por cada 20, por área, por trimestre</div>
+  <p class="body" style="margin-top:4px; font-size:14px;">Además existe un componente de azar:</p>
+
+  <div class="formula-visual" style="margin-top:12px;">
+    <div class="fv-item"><div class="fv-val">1/20</div><div class="fv-lbl">Normal</div></div>
+    <div class="fv-arrow">+</div>
+    <div class="fv-item"><div class="fv-val">7%</div><div class="fv-lbl">Perder 1 extra</div></div>
+    <div class="fv-arrow">+</div>
+    <div class="fv-item"><div class="fv-val">3%</div><div class="fv-lbl">Perder 2 extra</div></div>
+  </div>
+
+  <h2>Probabilidades</h2>
+  <div class="card">
+    <div class="pie-wrap">
+      <div class="pie">
+        <span class="pie-center">90%</span>
+      </div>
+      <div class="pie-legend">
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Sin pérdida extra — <strong>90%</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--amber);"></div><span>Perder 1 obrero adicional — <strong>7%</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--red);"></div><span>Perder 2 obreros adicionales — <strong>3%</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Simulación visual</h2>
+  <div class="card">
+    <p class="body" style="margin-top:-6px; margin-bottom:8px; font-size:13px;">En promedio, el Área 1 pierde ~3 obreros por trimestre. Si no contratas reemplazos, la producción se resiente.</p>
+    <div class="worker-grid" id="rot-grid-static"></div>
+    <div class="log" id="rot-static-log">55 obreros — pierdes ~2.75 por trimestre en promedio.</div>
+  </div>
+
+  <div class="insight">
+    <div class="i-icon">💡</div>
+    <div class="i-text"><strong>¿Qué pasa si no contratas?</strong> La cuadrilla queda incompleta, baja la producción y la empresa pierde dinero. Un gerente inteligente siempre planifica reemplazos.</div>
+  </div>
+</div>
+
+<!-- ========== TAB: INVENTARIOS ========== -->
+<div class="tab-content" id="tab-inventarios">
+  <div class="sec-label">Indicador 03</div>
+  <h1>¿Qué es la <span>Rotación de Inventarios</span>?</h1>
+  <p class="body">Mide cuántas veces una empresa vende y repone su stock en un periodo determinado. Cuanto más alto, más eficiente es la gestión del inventario.</p>
+
+  <div class="metrics-row">
+    <div class="metric-card" data-count="8" data-prefix="" data-suffix="x">
+      <div class="m-icon">📦</div>
+      <div class="m-value" id="mc-inv-turn">0x</div>
+      <div class="m-label">Rotación óptima (referencia)</div>
+    </div>
+    <div class="metric-card" data-count="45" data-prefix="" data-suffix=" días">
+      <div class="m-icon">⏱️</div>
+      <div class="m-value" id="mc-inv-days">0 días</div>
+      <div class="m-label">Días de inventario (365/8)</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-icon">🏭</div>
+      <div class="m-value">4x-7x</div>
+      <div class="m-label">Rango manufactura</div>
+    </div>
+  </div>
+
+  <h2>Fórmula visual</h2>
+  <div class="formula-visual" style="border-radius:12px 12px 0 0;">
+    <div class="fv-item clickable" data-term="cogs-inv" onclick="showGlossaryInv('cogs-inv')"><div class="fv-val">$420,633</div><div class="fv-lbl">Costo Ventas (COGS)</div></div>
+    <div class="fv-arrow">÷</div>
+    <div class="fv-item clickable" data-term="inv-prom" onclick="showGlossaryInv('inv-prom')"><div class="fv-val">$150,000</div><div class="fv-lbl">Inventario Promedio</div></div>
+    <div class="fv-arrow">=</div>
+    <div class="fv-item result clickable" data-term="rot-inv" onclick="showGlossaryInv('rot-inv')"><div class="fv-val">2.8x</div><div class="fv-lbl">Rotación</div></div>
+  </div>
+  <div class="glossary-panel" id="glossary-panel-inv"></div>
+
+  <h2>Días de inventario</h2>
+  <div class="formula amber">Días = 365 ÷ Rotación de inventario</div>
+  <p class="body" style="margin-top:4px; font-size:14px;">Convierte la rotación en días para entender cuánto tarda en venderse el stock.</p>
+
+  <h2>Referencias por sector</h2>
+  <div class="card">
+    <div class="pie-wrap">
+      <div class="pie" style="background:conic-gradient(var(--green) 0% 60%, var(--amber) 60% 85%, var(--red) 85% 100%);">
+        <span class="pie-center">8x</span>
+      </div>
+      <div class="pie-legend">
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Retail alimentario — <strong>10-15x</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Retail moda — <strong>6-9x</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--amber);"></div><span>Manufactura — <strong>4-7x</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--red);"></div><span>Automoción — <strong>2-5x</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="i-icon">💡</div>
+    <div class="i-text"><strong>¿Por qué importa?</strong> Un inventario que no se vende <strong>inmoviliza capital</strong> y genera costos de almacenamiento (20-30% del valor al año). Pero demasiada rotación puede significar <strong>faltantes</strong> y clientes perdidos.</div>
+  </div>
+</div>
+
+<!-- ========== TAB: CUENTAS POR COBRAR ========== -->
+<div class="tab-content" id="tab-cxc">
+  <div class="sec-label">Indicador 04</div>
+  <h1>¿Qué es la <span>Rotación de CxC</span>?</h1>
+  <p class="body">Mide cuántas veces la empresa cobra sus facturas pendientes en un periodo. Indica qué tan eficiente es la gestión de cobranzas y el crédito otorgado a clientes.</p>
+
+  <div class="metrics-row">
+    <div class="metric-card" data-count="10" data-prefix="" data-suffix="x">
+      <div class="m-icon">💳</div>
+      <div class="m-value" id="mc-cxc-turn">0x</div>
+      <div class="m-label">Rotación óptima (referencia)</div>
+    </div>
+    <div class="metric-card" data-count="36" data-prefix="" data-suffix=" días">
+      <div class="m-icon">⏱️</div>
+      <div class="m-value" id="mc-cxc-days">0 días</div>
+      <div class="m-label">Días de cobro (DSO)</div>
+    </div>
+    <div class="metric-card">
+      <div class="m-icon">🏭</div>
+      <div class="m-value">7x-10x</div>
+      <div class="m-label">Rango manufactura</div>
+    </div>
+  </div>
+
+  <h2>Fórmula visual</h2>
+  <div class="formula-visual" style="border-radius:12px 12px 0 0;">
+    <div class="fv-item clickable" data-term="ventas-cred" onclick="showGlossaryCxc('ventas-cred')"><div class="fv-val">$500,000</div><div class="fv-lbl">Ventas a Crédito</div></div>
+    <div class="fv-arrow">÷</div>
+    <div class="fv-item clickable" data-term="ar-prom" onclick="showGlossaryCxc('ar-prom')"><div class="fv-val">$50,000</div><div class="fv-lbl">CxC Promedio</div></div>
+    <div class="fv-arrow">=</div>
+    <div class="fv-item result clickable" data-term="rot-cxc" onclick="showGlossaryCxc('rot-cxc')"><div class="fv-val">10x</div><div class="fv-lbl">Rotación</div></div>
+  </div>
+  <div class="glossary-panel" id="glossary-panel-cxc"></div>
+
+  <h2>Días de cobro (DSO)</h2>
+  <div class="formula amber">DSO = 365 ÷ Rotación de cuentas por cobrar</div>
+  <p class="body" style="margin-top:4px; font-size:14px;">Convierte la rotación en días para saber cuánto tardan tus clientes en pagar.</p>
+
+  <h2>Referencias por sector</h2>
+  <div class="card">
+    <div class="pie-wrap">
+      <div class="pie" style="background:conic-gradient(var(--green) 0% 65%, var(--amber) 65% 90%, var(--red) 90% 100%);">
+        <span class="pie-center">10x</span>
+      </div>
+      <div class="pie-legend">
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Retail — <strong>10-14x</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Manufactura — <strong>7-10x</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--amber);"></div><span>Tecnología — <strong>5-9x</strong></span></div>
+        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--red);"></div><span>Construcción — <strong>2-5x</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <div class="i-icon">💡</div>
+    <div class="i-text"><strong>¿Por qué importa?</strong> Un índice bajo significa que tus clientes <strong>tardan en pagar</strong>, inmovilizando tu efectivo. Un índice demasiado alto puede significar que tus condiciones de crédito son <strong>demasiado estrictas</strong> y estás perdiendo ventas.</div>
+  </div>
+</div>
+
+<!-- ========== TAB: JUGAR ========== -->
+<div class="tab-content" id="tab-jugar">
+  <div class="sec-label">Modo interactivo</div>
+  <h1>Supervive como <span>Gerente</span></h1>
+  <p class="body">Toma decisiones financieras y de personal. Completa los 5 módulos y compara tu puntaje con tus compañeros.</p>
+
+  <div class="name-section">
+    <input type="text" id="player-name" placeholder="Escribe tu nombre..." maxlength="20">
+  </div>
+
+  <div class="menu-grid" id="menu-grid">
+    <div class="menu-card" onclick="startModule('ebit')">
+      <div class="icon">💰</div>
+      <div class="info">
+        <h3>Salva el EBIT</h3>
+        <p>Ajusta costos y ventas para lograr utilidad operativa positiva.</p>
+      </div>
+      <div class="star-badge" id="star-ebit">☆</div>
+    </div>
+    <div class="menu-card" onclick="startModule('rotation')">
+      <div class="icon">👷</div>
+      <div class="info">
+        <h3>Gestiona tu Cuadrilla</h3>
+        <p>Decide cuántos obreros contratar para mantener la producción.</p>
+      </div>
+      <div class="star-badge" id="star-rotation">☆</div>
+    </div>
+    <div class="menu-card" onclick="startModule('inventory')">
+      <div class="icon">📦</div>
+      <div class="info">
+        <h3>El Desafío del Almacén</h3>
+        <p>Industrias Tempo — gestiona tu inventario sin quebrar.</p>
+      </div>
+      <div class="star-badge" id="star-inventory">☆</div>
+    </div>
+    <div class="menu-card" onclick="startModule('receivable')">
+      <div class="icon">💳</div>
+      <div class="info">
+        <h3>El Cobrador Experto</h3>
+        <p>Grupo Finanzas Plus — cobra facturas sin perder clientes.</p>
+      </div>
+      <div class="star-badge" id="star-receivable">☆</div>
+    </div>
+    <div class="menu-card" onclick="startModule('quiz')">
+      <div class="icon">⚡</div>
+      <div class="info">
+        <h3>Pregunta Relámpago</h3>
+        <p>Una pregunta rápida sobre Tenpomatic. ¡Bonus point!</p>
+      </div>
+      <div class="star-badge" id="star-quiz">☆</div>
+    </div>
+  </div>
+
+  <div class="leaderboard">
+    <h3>🏆 Leaderboard</h3>
+    <div id="lb-list"><div class="lb-empty">Aún no hay puntajes. ¡Sé el primero!</div></div>
+  </div>
+</div>
+
+<!-- ========== GAME SCREENS (hidden by default) ========== -->
+<div id="game-container" style="display:none;"></div>
+
+<!-- ========== RESULT OVERLAY ========== -->
+<div class="result-overlay" id="result-overlay">
+  <div class="result-box">
+    <div class="big-emoji" id="result-emoji">🎉</div>
+    <div class="result-title" id="result-title">¡Aprobado!</div>
+    <div class="result-stars" id="result-stars">⭐</div>
+    <div class="result-msg" id="result-msg">La empresa sigue viva.</div>
+    <button class="btn" onclick="closeResult()">Continuar</button>
+  </div>
+</div>
+
+<footer>Tenpomatic · Simulación Gerencial · UNIMINUTO Cundinamarca-Boyacá · LABSAG — datos usados con fines educativos</footer>
+
+<script>
+// ========== TAB NAVIGATION ==========
+let lastTab = 'ebit';
+function switchTab(tab){
+  // Hide game if visible
+  const gc = document.getElementById('game-container');
+  gc.style.display = 'none';
+  gc.innerHTML = '';
+  // Hide result overlay if visible
+  document.getElementById('result-overlay').classList.remove('show');
+  // Hide glossary
+  hideGlossary();
+  // Activate tab
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if(b.textContent.toLowerCase().includes(tab === 'rotacion' ? 'rotación' : tab)) b.classList.add('active');
+  });
+  lastTab = tab;
+  // Init tab content
+  if(tab === 'ebit') animateCounters();
+  if(tab === 'rotacion'){ animateCounters(); renderStaticWorkers(); }
+  if(tab === 'inventarios'){ animateCounters(); }
+  if(tab === 'cxc'){ animateCounters(); }
+  if(tab === 'jugar'){ updateMenuStars(); renderLeaderboard(); }
+}
+
+// ========== ANIMATED COUNTERS ==========
+function animateCounters(){
+  document.querySelectorAll('.metric-card[data-count]').forEach(card => {
+    const target = parseInt(card.dataset.count);
+    const prefix = card.dataset.prefix || '';
+    const suffix = card.dataset.suffix || '';
+    const valueEl = card.querySelector('.m-value');
+    if(!valueEl) return;
+    // Reset animation state
+    valueEl.dataset.animated = 'false';
+    const duration = 1200;
+    const start = performance.now();
+    function update(now){
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(target * eased);
+      valueEl.textContent = prefix + current.toLocaleString('en-US') + suffix;
+      if(progress < 1) requestAnimationFrame(update);
+      else valueEl.dataset.animated = 'true';
+    }
+    requestAnimationFrame(update);
+  });
+}
+
+// ========== EBIT BAR CHART ==========
+const ebitData = [12608, 55060, -21719, 67807, 59020, 52087, -78573, 18181];
+const maxAbs = Math.max(...ebitData.map(Math.abs));
+const barsEl = document.getElementById('ebit-bars');
+ebitData.forEach((v,i) => {
+  const col = document.createElement('div');
+  col.className = 'bar-col';
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = 'height:100px; display:flex; align-items:'+(v<0?'flex-start':'flex-end')+'; width:100%;';
+  const bar = document.createElement('div');
+  bar.className = 'bar' + (v < 0 ? ' neg' : '');
+  bar.style.height = '0px';
+  setTimeout(() => { bar.style.height = Math.max(6, Math.abs(v)/maxAbs*90) + 'px'; }, 200 + i*80);
+  wrapper.appendChild(bar);
+  const val = document.createElement('div');
+  val.className = 'bar-val';
+  val.textContent = (v<0?'-':'') + '$' + Math.abs(v).toLocaleString('en-US');
+  const lbl = document.createElement('div');
+  lbl.className = 'bar-lbl';
+  lbl.textContent = 'T' + (i+1);
+  col.appendChild(val);
+  col.appendChild(wrapper);
+  col.appendChild(lbl);
+  barsEl.appendChild(col);
+});
+
+// ========== GLOSSARY ==========
+let activeGlossary = null;
+const glossaryData = {
+  ventas: {
+    icon: '💵',
+    title: 'Ventas Netas',
+    technical: 'Ingresos totales por ventas menos <strong>devoluciones, descuentos y bonificaciones</strong>. Es la línea superior del estado de resultados.',
+    simple: 'Todo el dinero que <strong>entra a la empresa</strong> por vender sus productos, ya descontando lo que los clientes devolvieron o los descuentos que se les hicieron.'
+  },
+  costos: {
+    icon: '🏭',
+    title: 'Costo de Productos Vendidos (COGS)',
+    technical: 'Costos directos de producción: <strong>materia prima, mano de obra directa</strong> y costos indirectos de fabricación (CIF). Se deducen de las ventas para obtener la utilidad bruta.',
+    simple: 'Todo lo que le <strong>costó a la empresa fabricar o comprar</strong> los productos que vendió. Si vende camisas, incluye la tela, el hilo y el salario del costurero.'
+  },
+  admin: {
+    icon: '🏢',
+    title: 'Gastos Administrativos y de Ventas',
+    technical: 'Gastos operativos no directamente ligados a la producción: <strong>salarios administrativos, publicidad, arrendamiento, servicios públicos</strong> y depreciación.',
+    simple: 'Los gastos de <strong>mantener la empresa funcionando</strong>: la oficina, el personal de administración, la publicidad, la luz y el agua.'
+  },
+  almacen: {
+    icon: '📦',
+    title: 'Gastos de Almacén',
+    technical: 'Costos asociados al almacenamiento de inventarios: <strong>obsolescencia, deterioro, seguros</strong> y costos de oportunidad del capital inmovilizado.',
+    simple: 'Lo que <strong>cuesta guardar los productos</strong> que no se vendieron — se pueden dañar, vencer, o simplemente estar ocupando espacio que podría usarse mejor.'
+  },
+  ebit: {
+    icon: '📊',
+    title: 'EBIT — Utilidad Operativa',
+    technical: 'Utilidad antes de <strong>Intereses e Impuestos</strong> (Earnings Before Interest and Taxes). Mide el desempeño operativo puro, excluyendo estructura de capital y fiscalidad.',
+    simple: 'La <strong>ganancia pura del negocio</strong> antes de pensar en cuánto se debe pagar de deuda o de impuestos. Es la foto más clara de si el negocio funciona bien.'
+  }
+};
+
+function showGlossary(term){
+  const panel = document.getElementById('glossary-panel');
+  const allItems = document.querySelectorAll('.fv-item.clickable');
+
+  // Toggle off if clicking same term
+  if(activeGlossary === term){
+    hideGlossary();
+    return;
+  }
+
+  // Remove active from all items
+  allItems.forEach(item => item.classList.remove('active'));
+
+  // Activate clicked item
+  const clickedItem = document.querySelector('[data-term="'+term+'"]');
+  if(clickedItem) clickedItem.classList.add('active');
+
+  // Build panel content
+  const data = glossaryData[term];
+  panel.innerHTML = `
+    <div class="gp-title"><span class="gp-icon">${data.icon}</span> ${data.title}</div>
+    <div class="gp-section">
+      <div class="gp-label">📘 Definición técnica</div>
+      <div class="gp-text">${data.technical}</div>
+    </div>
+    <div class="gp-section">
+      <div class="gp-label">🎓 En palabras simples</div>
+      <div class="gp-text">${data.simple}</div>
+    </div>
+  `;
+  panel.classList.add('show');
+  activeGlossary = term;
+}
+
+function hideGlossary(){
+  const panel = document.getElementById('glossary-panel');
+  const allItems = document.querySelectorAll('.fv-item.clickable');
+  allItems.forEach(item => item.classList.remove('active'));
+  panel.classList.remove('show');
+  activeGlossary = null;
+}
+
+// ========== ROTATION STATIC GRID ==========
+function renderStaticWorkers(){
+  const grid = document.getElementById('rot-grid-static');
+  if(grid.children.length > 0) return;
+  for(let i = 0; i < 55; i++){
+    const w = document.createElement('div');
+    w.className = 'worker';
+    if(i >= 52) w.style.opacity = '0.4';
+    grid.appendChild(w);
+  }
+}
+
+// ========== AUDIO ==========
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+function ensureAudio(){ if(!audioCtx) audioCtx = new AudioCtx(); }
+function playSound(type){
+  ensureAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  gain.gain.value = 0.12;
+  if(type==='success'){
+    osc.type='sine';
+    osc.frequency.setValueAtTime(523,audioCtx.currentTime);
+    osc.frequency.setValueAtTime(659,audioCtx.currentTime+.1);
+    osc.frequency.setValueAtTime(784,audioCtx.currentTime+.2);
+    gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.5);
+    osc.start(); osc.stop(audioCtx.currentTime+.5);
+  } else if(type==='fail'){
+    osc.type='sawtooth';
+    osc.frequency.setValueAtTime(300,audioCtx.currentTime);
+    osc.frequency.setValueAtTime(200,audioCtx.currentTime+.15);
+    gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.4);
+    osc.start(); osc.stop(audioCtx.currentTime+.4);
+  } else if(type==='coin'){
+    osc.type='sine';
+    osc.frequency.setValueAtTime(988,audioCtx.currentTime);
+    osc.frequency.setValueAtTime(1319,audioCtx.currentTime+.08);
+    gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.25);
+    osc.start(); osc.stop(audioCtx.currentTime+.25);
+  } else if(type==='click'){
+    osc.type='sine'; osc.frequency.value=600;
+    gain.gain.value=0.06;
+    gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.08);
+    osc.start(); osc.stop(audioCtx.currentTime+.08);
+  }
+}
+
+// ========== GAME STATE ==========
+let playerName = '';
+let scores = { ebit: 0, rotation: 0, inventory: 0, receivable: 0, quiz: 0 };
+function getTotalStars(){ return scores.ebit + scores.rotation + scores.inventory + scores.receivable + scores.quiz; }
+
+// ========== GAME NAVIGATION ==========
+const gameHTML = {
+  ebit: `
+<div class="game-screen">
+  <div class="game-header">
+    <span class="back" onclick="hideGame()">← Volver</span>
+    <span class="round-label">Módulo 1 — Salva el EBIT</span>
+    <span class="stars" id="g-ebit-stars">☆</span>
+  </div>
+  <h2>Logra un EBIT positivo</h2>
+  <p class="body">Ajusta los sliders para que el EBIT resultante sea mayor a $0. Tienes 3 intentos.</p>
+  <div class="formula">EBIT = Ventas Netas − Costo de Productos Vendidos − Gastos Admin. y Ventas − Gastos de Almacén</div>
+  <div class="card">
+    <h3>Trimestre 9 — Toma tus decisiones</h3>
+    <div class="target-bar"><span class="tlabel">EBIT resultante:</span><span class="tval" id="g-ebit-val">$18,181</span></div>
+    <div class="target-bar"><span class="tlabel">Meta:</span><span class="tval ok">EBIT > $0</span></div>
+    <div class="target-bar"><span class="tlabel">Intentos:</span><span class="tval" id="g-ebit-attempts">3</span></div>
+    <div class="field"><label>Ventas Netas <span class="val" id="gv-ventas">$622,160</span></label><input type="range" id="gs-ventas" min="300000" max="900000" step="1000" value="622160"></div>
+    <div class="field"><label>Costo Productos <span class="val" id="gv-cogs">$420,633</span></label><input type="range" id="gs-cogs" min="150000" max="600000" step="1000" value="420633"></div>
+    <div class="field"><label>Gastos Admin <span class="val" id="gv-admin">$137,500</span></label><input type="range" id="gs-admin" min="20000" max="200000" step="500" value="137500"></div>
+    <div class="field"><label>Gastos Almacén <span class="val" id="gv-almacen">$45,846</span></label><input type="range" id="gs-almacen" min="10000" max="100000" step="500" value="45846"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn teal" onclick="submitEbitGame()">Confirmar decisión ✓</button>
+      <button class="btn ghost" onclick="resetEbitGame()">Restablecer</button>
+    </div>
+  </div>
+</div>`,
+  rotation: `
+<div class="game-screen">
+  <div class="game-header">
+    <span class="back" onclick="hideGame()">← Volver</span>
+    <span class="round-label">Módulo 2 — Gestiona tu Cuadrilla</span>
+    <span class="stars" id="g-rot-stars">☆</span>
+  </div>
+  <h2>Mantén al menos 45 obreros</h2>
+  <p class="body">Empiezas con 55. Decide cuántos contratar. El juego aplica rotación (1/20 + azar). Si quedan menos de 45, la producción colapsa.</p>
+  <div class="formula amber">Rotación normal = 1 obrero por cada 20, por área, por trimestre</div>
+  <div class="card">
+    <h3>Trimestre 9 — Decide cuántos contratar</h3>
+    <div class="target-bar"><span class="tlabel">Obreros actuales:</span><span class="tval" id="g-rot-current">55</span></div>
+    <div class="target-bar"><span class="tlabel">Meta:</span><span class="tval ok">≥ 45 al final</span></div>
+    <div class="target-bar"><span class="tlabel">Costo por obrero:</span><span class="tval">$5,000</span></div>
+    <div class="hire-selector">
+      <span class="hlabel">¿Cuántos contratas?</span>
+      <button class="hire-btn" onclick="changeHire(-1)">−</button>
+      <span class="hval" id="g-hire-count">0</span>
+      <button class="hire-btn" onclick="changeHire(1)">+</button>
+    </div>
+    <div class="target-bar"><span class="tlabel">Costo total:</span><span class="tval" id="g-hire-cost">$0</span></div>
+    <div class="worker-grid" id="g-worker-grid"></div>
+    <div class="log" id="g-rot-log">55 obreros disponibles.</div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn teal" onclick="simulateHireGame()">Simular trimestre ▶</button>
+      <button class="btn ghost" onclick="initRotGame()">Reiniciar</button>
+    </div>
+  </div>
+</div>`,
+  quiz: `
+<div class="game-screen">
+  <div class="game-header">
+    <span class="back" onclick="hideGame()">← Volver</span>
+    <span class="round-label">Módulo 5 — Pregunta Relámpago</span>
+    <span class="stars" id="g-quiz-stars">☆</span>
+  </div>
+  <h2>Pregunta Relámpago</h2>
+  <p class="body">Una sola pregunta sobre Tenpomatic. ¡Acierta y ganas la estrella!</p>
+  <div class="card">
+    <div class="q-text" id="g-q-text"></div>
+    <div id="g-q-options"></div>
+    <div class="explain" id="g-q-explain"></div>
+    <button class="btn" id="g-q-next" style="display:none;margin-top:12px;" onclick="finishQuizGame()">Continuar →</button>
+  </div>
+</div>`,
+  inventory: `
+<div class="game-screen">
+  <div class="game-header">
+    <span class="back" onclick="hideGame()">← Volver</span>
+    <span class="round-label">Módulo 3 — El Desafío del Almacén</span>
+    <span class="stars" id="g-inv-stars">☆</span>
+  </div>
+  <h2>Industrias Tempo — Gestión de Inventario</h2>
+  <p class="body">Eres el gerente de almacén. Cada trimestre decides cuánto producir. Si tienes de más, pagas storage. Si de menos, pierdes ventas. Sobrevive 4 trimestres.</p>
+  <div class="formula amber">Costo de almacenamiento = 20% del inventario sobrante por trimestre</div>
+  <div class="card">
+    <h3>Reglas del juego</h3>
+    <div class="target-bar"><span class="tlabel">Inventario inicial:</span><span class="tval">$200,000</span></div>
+    <div class="target-bar"><span class="tlabel">Costo storage:</span><span class="tval">20% del sobrante</span></div>
+    <div class="target-bar"><span class="tlabel">Pérdida por faltante:</span><span class="tval">30% de ventas perdidas</span></div>
+    <div class="target-bar"><span class="tlabel">Trimestre:</span><span class="tval" id="g-inv-trim">1 de 4</span></div>
+    <div class="target-bar"><span class="tlabel">Dinero acumulado:</span><span class="tval ok" id="g-inv-money">$0</span></div>
+  </div>
+  <div class="card">
+    <h3 id="g-inv-title">Trimestre 1 — Producción</h3>
+    <p class="body" style="margin-top:-6px; margin-bottom:8px; font-size:13px;" id="g-inv-desc">Demanda del mercado: <strong id="g-inv-demand">$180,000</strong></p>
+    <div class="hire-selector">
+      <span class="hlabel">¿Cuánto produces?</span>
+      <button class="hire-btn" onclick="changeInvProd(-20000)">−</button>
+      <span class="hval" id="g-inv-prod">$200,000</span>
+      <button class="hire-btn" onclick="changeInvProd(20000)">+</button>
+    </div>
+    <div class="target-bar"><span class="tlabel">Inventario actual:</span><span class="tval" id="g-inv-current">$200,000</span></div>
+    <div class="log" id="g-inv-log">Demanda aleatoria del mercado este trimestre.</div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn teal" onclick="submitInvProd()">Producir ✓</button>
+    </div>
+  </div>
+</div>`,
+  receivable: `
+<div class="game-screen">
+  <div class="game-header">
+    <span class="back" onclick="hideGame()">← Volver</span>
+    <span class="round-label">Módulo 4 — El Cobrador Experto</span>
+    <span class="stars" id="g-rcv-stars">☆</span>
+  </div>
+  <h2>Grupo Finanzas Plus — Gestión de Cobranzas</h2>
+  <p class="body">Eres el gerente de cobranzas. Tienes facturas pendientes. Puedes ofrecer descuento por pronto pago (10%) o esperar. Si esperas, hay riesgo de incobrable. Cobra el máximo en 4 trimestres.</p>
+  <div class="formula amber">Sin descuento: 70% paga · 20% paga tarde · 10% nunca paga</div>
+  <div class="card">
+    <h3>Reglas del juego</h3>
+    <div class="target-bar"><span class="tlabel">Cartera inicial:</span><span class="tval">$100,000</span></div>
+    <div class="target-bar"><span class="tlabel">Meta:</span><span class="tval ok">Cobrar > $80,000</span></div>
+    <div class="target-bar"><span class="tlabel">Descuento pronto pago:</span><span class="tval">10%</span></div>
+    <div class="target-bar"><span class="tlabel">Trimestre:</span><span class="tval" id="g-rcv-trim">1 de 4</span></div>
+    <div class="target-bar"><span class="tlabel">Efectivo cobrado:</span><span class="tval ok" id="g-rcv-money">$0</span></div>
+  </div>
+  <div class="card">
+    <h3 id="g-rcv-title">Trimestre 1 — Facturas pendientes</h3>
+    <div id="g-rcv-invoices"></div>
+    <div class="log" id="g-rcv-log">Selecciona a qué clientes ofreces descuento.</div>
+    <div style="display:flex;gap:10px;margin-top:14px;">
+      <button class="btn teal" onclick="submitRcvDecisions()">Cobrar ✓</button>
+    </div>
+  </div>
+</div>`
+};
+
+function getPlayerName(){
+  playerName = document.getElementById('player-name').value.trim() || 'Jugador';
+  return playerName;
+}
+
+function startModule(mod){
+  playSound('click');
+  getPlayerName();
+  // Hide all tabs
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  // Hide result overlay
+  document.getElementById('result-overlay').classList.remove('show');
+  // Show game
+  const gc = document.getElementById('game-container');
+  gc.innerHTML = gameHTML[mod];
+  gc.style.display = 'block';
+  if(mod === 'ebit') initEbitGame();
+  else if(mod === 'rotation') initRotGame();
+  else if(mod === 'quiz') initQuizGame();
+  else if(mod === 'inventory') initInvGame();
+  else if(mod === 'receivable') initRcvGame();
+  window.scrollTo(0,0);
+}
+
+function hideGame(){
+  document.getElementById('game-container').style.display = 'none';
+  document.getElementById('game-container').innerHTML = '';
+  document.getElementById('result-overlay').classList.remove('show');
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-jugar').classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if(b.textContent.toLowerCase().includes('jugar')) b.classList.add('active');
+  });
+  lastTab = 'jugar';
+  updateMenuStars();
+  renderLeaderboard();
+}
+
+// ========== RESULT OVERLAY ==========
+function showResult(emoji,title,stars,msg){
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-stars').textContent = stars;
+  document.getElementById('result-msg').textContent = msg;
+  document.getElementById('result-overlay').classList.add('show');
+  if(stars.includes('⭐')) playSound('success'); else playSound('fail');
+}
+function closeResult(){
+  document.getElementById('result-overlay').classList.remove('show');
+  // Return to Jugar tab
+  document.getElementById('game-container').style.display = 'none';
+  document.getElementById('game-container').innerHTML = '';
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-jugar').classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    if(b.textContent.toLowerCase().includes('jugar')) b.classList.add('active');
+  });
+  lastTab = 'jugar';
+  updateMenuStars();
+  renderLeaderboard();
+}
+
+// ========== LEADERBOARD ==========
+function getLeaderboard(){ try{return JSON.parse(localStorage.getItem('tenpomatic_lb')||'[]');}catch(e){return[]} }
+function saveToLeaderboard(name,totalStars){
+  const lb=getLeaderboard();
+  const ex=lb.findIndex(e=>e.name===name);
+  if(ex>=0){ if(totalStars>lb[ex].stars) lb[ex].stars=totalStars; }
+  else lb.push({name,stars:totalStars});
+  lb.sort((a,b)=>b.stars-a.stars);
+  localStorage.setItem('tenpomatic_lb',JSON.stringify(lb.slice(0,20)));
+}
+function renderLeaderboard(){
+  const lb=getLeaderboard();
+  const el=document.getElementById('lb-list');
+  if(!lb.length){ el.innerHTML='<div class="lb-empty">Aún no hay puntajes. ¡Sé el primero!</div>'; return; }
+  el.innerHTML=lb.map((e,i)=>`<div class="lb-entry"><span class="lb-rank">${i+1}.</span><span class="lb-name">${e.name}</span><span class="lb-stars">${'⭐'.repeat(e.stars)}${'☆'.repeat(5-e.stars)}</span></div>`).join('');
+}
+function updateMenuStars(){
+  document.getElementById('star-ebit').textContent = scores.ebit ? '⭐' : '☆';
+  document.getElementById('star-rotation').textContent = scores.rotation ? '⭐' : '☆';
+  document.getElementById('star-inventory').textContent = scores.inventory ? '⭐' : '☆';
+  document.getElementById('star-receivable').textContent = scores.receivable ? '⭐' : '☆';
+  document.getElementById('star-quiz').textContent = scores.quiz ? '⭐' : '☆';
+  document.querySelector('.menu-card:nth-child(1)').classList.toggle('completed',!!scores.ebit);
+  document.querySelector('.menu-card:nth-child(2)').classList.toggle('completed',!!scores.rotation);
+  document.querySelector('.menu-card:nth-child(3)').classList.toggle('completed',!!scores.quiz);
+}
+
+// ========== EBIT GAME ==========
+const gFmt = n => '$'+Math.round(n).toLocaleString('en-US');
+let gEbitAttempts = 3;
+
+function initEbitGame(){
+  gEbitAttempts = 3;
+  const a = document.getElementById('g-ebit-attempts');
+  if(a) a.textContent = gEbitAttempts;
+  updateEbitGameDisplay();
+  ['ventas','cogs','admin','almacen'].forEach(id => {
+    const el = document.getElementById('gs-'+id);
+    if(el) el.addEventListener('input', updateEbitGameDisplay);
+  });
+}
+
+function updateEbitGameDisplay(){
+  const v=+(document.getElementById('gs-ventas')||{}).value||0;
+  const c=+(document.getElementById('gs-cogs')||{}).value||0;
+  const a=+(document.getElementById('gs-admin')||{}).value||0;
+  const al=+(document.getElementById('gs-almacen')||{}).value||0;
+  const ve=document.getElementById('gv-ventas'); if(ve) ve.textContent=gFmt(v);
+  const vc=document.getElementById('gv-cogs'); if(vc) vc.textContent=gFmt(c);
+  const va=document.getElementById('gv-admin'); if(va) va.textContent=gFmt(a);
+  const val=document.getElementById('gv-almacen'); if(val) val.textContent=gFmt(al);
+  const ebit=v-c-a-al;
+  const out=document.getElementById('g-ebit-val');
+  if(out){ out.textContent=(ebit<0?'-':'')+gFmt(Math.abs(ebit)); out.className='tval'+(ebit<0?' fail':' ok'); }
+}
+
+function submitEbitGame(){
+  const v=+(document.getElementById('gs-ventas')||{}).value||0;
+  const c=+(document.getElementById('gs-cogs')||{}).value||0;
+  const a=+(document.getElementById('gs-admin')||{}).value||0;
+  const al=+(document.getElementById('gs-almacen')||{}).value||0;
+  const ebit=v-c-a-al;
+  gEbitAttempts--;
+  const ae=document.getElementById('g-ebit-attempts'); if(ae) ae.textContent=gEbitAttempts;
+  if(ebit>0){
+    scores.ebit=1;
+    const s=document.getElementById('g-ebit-stars'); if(s) s.textContent='⭐';
+    saveToLeaderboard(playerName,getTotalStars());
+    showResult('🎉','¡Aprobado!','⭐','EBIT de '+gFmt(ebit)+'. La empresa sigue viva.');
+  } else if(gEbitAttempts<=0){
+    scores.ebit=0;
+    showResult('💀','¡Quiebra!','☆','EBIT de '+gFmt(ebit)+'. Te botaron de la empresa.');
+  } else {
+    const ae2=document.getElementById('g-ebit-attempts');
+    if(ae2){ae2.classList.add('shake');setTimeout(()=>ae2.classList.remove('shake'),400);}
+    playSound('fail');
+  }
+}
+
+function resetEbitGame(){
+  playSound('click');
+  const ids={ventas:622160,cogs:420633,admin:137500,almacen:45846};
+  Object.entries(ids).forEach(([k,v])=>{const e=document.getElementById('gs-'+k);if(e)e.value=v;});
+  updateEbitGameDisplay();
+}
+
+// ========== ROTATION GAME ==========
+let gRotWorkers=55, gRotHire=0, gRotDone=false;
+
+function initRotGame(){
+  gRotWorkers=55; gRotHire=0; gRotDone=false;
+  renderRotGameGrid();
+  const l=document.getElementById('g-rot-log'); if(l) l.textContent='55 obreros disponibles.';
+  const s=document.getElementById('g-rot-stars'); if(s) s.textContent='☆';
+  updateHireGameDisplay();
+}
+
+function renderRotGameGrid(){
+  const g=document.getElementById('g-worker-grid'); if(!g)return;
+  g.innerHTML='';
+  const total=Math.max(55,gRotWorkers+gRotHire);
+  for(let i=0;i<total;i++){
+    const w=document.createElement('div');
+    if(i<gRotWorkers) w.className='worker';
+    else if(i<gRotWorkers+gRotHire){w.className='worker';w.style.background='var(--amber)';w.textContent='+';}
+    else w.className='worker gone';
+    g.appendChild(w);
+  }
+}
+
+function changeHire(d){
+  if(gRotDone)return;
+  playSound('click');
+  gRotHire=Math.max(0,Math.min(15,gRotHire+d));
+  updateHireGameDisplay();
+  renderRotGameGrid();
+}
+
+function updateHireGameDisplay(){
+  const hc=document.getElementById('g-hire-count'); if(hc) hc.textContent=gRotHire;
+  const cc=document.getElementById('g-hire-cost'); if(cc) cc.textContent=gFmt(gRotHire*5000);
+  const cr=document.getElementById('g-rot-current'); if(cr) cr.textContent=gRotWorkers+gRotHire;
+}
+
+function simulateHireGame(){
+  if(gRotDone)return;
+  gRotDone=true;
+  const before=gRotWorkers+gRotHire;
+  const normalLoss=Math.floor(before/20);
+  let extra=0;
+  const roll=Math.random()*100;
+  if(roll<3) extra=2; else if(roll<10) extra=1;
+  const totalLost=normalLoss+extra;
+  gRotWorkers=Math.max(0,before-totalLost);
+
+  const g=document.getElementById('g-worker-grid');
+  if(g){
+    const workers=g.querySelectorAll('.worker:not(.gone)');
+    let delay=0;
+    for(let i=workers.length-1;i>=0&&totalLost>0;i--){
+      if(i>=gRotWorkers){
+        ((idx,d)=>{setTimeout(()=>{workers[idx].classList.add('gone');workers[idx].textContent='';},d);})(i,delay);
+        delay+=120;
+      }
+    }
+  }
+
+  setTimeout(()=>{
+    const cr=document.getElementById('g-rot-current'); if(cr) cr.textContent=gRotWorkers;
+    const l=document.getElementById('g-rot-log');
+    if(l) l.innerHTML='Empezaste con <b>'+before+'</b> · Perdidos: <b>-'+normalLoss+'</b> normales + <b>-'+extra+'</b> azar · Quedan: <b>'+gRotWorkers+' obreros</b>';
+    if(gRotWorkers>=45){
+      scores.rotation=1;
+      const s=document.getElementById('g-rot-stars'); if(s) s.textContent='⭐';
+      saveToLeaderboard(playerName,getTotalStars());
+      showResult('👷','¡Cuadrilla operativa!','⭐',gRotWorkers+' obreros listos para producir.');
+    } else {
+      scores.rotation=0;
+      showResult('🚨','¡Producción colapsó!','☆','Solo quedan '+gRotWorkers+' obreros. Insuficiente.');
+    }
+  },delay+200);
+}
+
+// ========== QUIZ GAME ==========
+const quizBank=[
+  {q:'En el trimestre 7, el EBIT de Tenpomatic fue -$78,573. ¿Qué significa?',opts:['La empresa tuvo pérdidas antes de intereses e impuestos','Pagó demasiados dividendos','Fue el trimestre con más ventas','Los inventarios llegaron a cero'],correct:0,explain:'Un EBIT negativo indica que la operación básica del negocio no fue rentable.'},
+  {q:'¿Cuál es la tasa NORMAL de rotación de personal?',opts:['1 obrero por cada 20, por área, por trimestre','50% del personal cada año','3 obreros por cuadrilla','2 vendedores por trimestre'],correct:0,explain:'El manual define: "la tasa normal de retiro registra 1 por cada 20 obreros por área."'},
+  {q:'¿Por qué los gerentes prefieren el EBIT sobre la Utilidad Neta?',opts:['Porque mide el negocio "puro" sin deuda ni impuestos','Porque siempre da un número más alto','Porque ya incluye impuestos','Porque es lo mismo que el flujo de caja'],correct:0,explain:'El EBIT aísla el desempeño operativo, permitiendo comparar empresas sin efecto de financiamiento.'},
+  {q:'Con 54 obreros, ¿cuál es el MÁXIMO que se podrían perder en un trimestre?',opts:['1','2','4','10'],correct:2,explain:'2 por tasa normal + hasta 2 por azar (3%) = máximo 4 perdidos.'},
+  {q:'¿Qué pasa si no contratas suficientes reemplazos?',opts:['Las cuadrillas quedan incompletas y baja la producción','La empresa quiebra inmediatamente','Los obreros regresan solos','Se contratan automáticamente'],correct:0,explain:'Sin reemplazos suficientes, las cuadrillas no pueden producir al máximo.'}
+];
+let gQuizCurrent=null;
+
+function initQuizGame(){
+  gQuizCurrent=quizBank[Math.floor(Math.random()*quizBank.length)];
+  const t=document.getElementById('g-q-text'); if(t) t.textContent=gQuizCurrent.q;
+  const o=document.getElementById('g-q-options'); if(!o)return;
+  o.innerHTML='';
+  gQuizCurrent.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt'; btn.textContent=opt;
+    btn.onclick=()=>selectQuizGameAnswer(i);
+    o.appendChild(btn);
+  });
+  const e=document.getElementById('g-q-explain'); if(e)e.classList.remove('show');
+  const n=document.getElementById('g-q-next'); if(n)n.style.display='none';
+  const s=document.getElementById('g-quiz-stars'); if(s)s.textContent='☆';
+}
+
+function selectQuizGameAnswer(i){
+  const opts=document.querySelectorAll('#g-q-options .opt');
+  opts.forEach((btn,idx)=>{
+    btn.disabled=true;
+    if(idx===gQuizCurrent.correct) btn.classList.add('correct');
+    else if(idx===i) btn.classList.add('wrong');
+  });
+  if(i===gQuizCurrent.correct){scores.quiz=1;playSound('coin');}
+  else playSound('fail');
+  const e=document.getElementById('g-q-explain'); if(e){e.textContent=gQuizCurrent.explain;e.classList.add('show');}
+  const n=document.getElementById('g-q-next'); if(n)n.style.display='inline-block';
+}
+
+function finishQuizGame(){
+  saveToLeaderboard(playerName,getTotalStars());
+  if(scores.quiz) showResult('⚡','¡Correcto!','⭐','Conoces bien Tenpomatic.');
+  else showResult('🤔','Incorrecto','☆','Repasa los indicadores e intenta de nuevo.');
+}
+
+// ========== INVENTORY GAME ==========
+let invProd = 200000;
+let invMoney = 0;
+let invTrim = 0;
+const invTrims = [180000, 220000, 160000, 240000];
+function initInvGame(){
+  invProd = 200000; invMoney = 0; invTrim = 0;
+  document.getElementById('g-inv-prod').textContent = gFmt(invProd);
+  document.getElementById('g-inv-current').textContent = gFmt(200000 + invProd);
+  document.getElementById('g-inv-money').textContent = gFmt(0);
+  document.getElementById('g-inv-trim').textContent = '1 de 4';
+  document.getElementById('g-inv-demand').textContent = gFmt(invTrims[0]);
+  document.getElementById('g-inv-log').textContent = 'Demanda aleatoria del mercado este trimestre.';
+}
+function changeInvProd(delta){
+  playSound('click');
+  invProd = Math.max(0, Math.min(500000, invProd + delta));
+  document.getElementById('g-inv-prod').textContent = gFmt(invProd);
+  document.getElementById('g-inv-current').textContent = gFmt(200000 + invProd);
+}
+function submitInvProd(){
+  if(invTrim >= 4) return;
+  const demand = invTrims[invTrim];
+  const produced = invProd;
+  const sold = Math.min(demand, produced);
+  const leftover = Math.max(0, produced - demand);
+  const shortage = Math.max(0, demand - produced);
+  const revenue = sold * 1.3;
+  const storageCost = leftover * 0.20;
+  const shortageCost = shortage * 0.30;
+  invMoney += revenue - storageCost - shortageCost;
+  invTrim++;
+  if(invTrim < 4){
+    document.getElementById('g-inv-trim').textContent = (invTrim+1)+' de 4';
+    document.getElementById('g-inv-demand').textContent = gFmt(invTrims[invTrim]);
+    document.getElementById('g-inv-money').textContent = gFmt(invMoney);
+    document.getElementById('g-inv-money').className = invMoney >= 0 ? 'tval ok' : 'tval fail';
+    document.getElementById('g-inv-log').textContent = `T${invTrim}: Vendido ${gFmt(sold)} | Almacén sobrante ${gFmt(leftover)} | storage ${gFmt(storageCost)} | gap de venta ${gFmt(shortage)} | cost ${gFmt(shortageCost)}`;
+  } else {
+    document.getElementById('g-inv-money').textContent = gFmt(invMoney);
+    document.getElementById('g-inv-money').className = invMoney >= 0 ? 'tval ok' : 'tval fail';
+    if(invMoney >= 100000){
+      scores.inventory = 1;
+      const s = document.getElementById('g-inv-stars'); if(s) s.textContent = '⭐';
+      saveToLeaderboard(playerName, getTotalStars());
+      showResult('📦','¡Inventario controlado!','⭐',`Dinero final: ${gFmt(invMoney)}. Industrias Tempo sobrevivió.`);
+    } else {
+      scores.inventory = 0;
+      showResult('📦','¡Almacén explotó!','☆',`Dinero final: ${gFmt(invMoney)}. Te quedaste sin mercancía.`);
+    }
+  }
+}
+
+// ========== RECEIVABLE GAME ==========
+let rcvMoney = 0;
+let rcvTrim = 0;
+let rcvInvoices = [];
+function initRcvGame(){
+  rcvMoney = 0; rcvTrim = 0;
+  rcvInvoices = [
+    {client:'Cliente A', amount:25000, discount:false},
+    {client:'Cliente B', amount:30000, discount:false},
+    {client:'Cliente C', amount:20000, discount:false},
+    {client:'Cliente D', amount:25000, discount:false},
+  ];
+  renderRcvInvoices();
+  document.getElementById('g-rcv-money').textContent = gFmt(0);
+  document.getElementById('g-rcv-trim').textContent = '1 de 4';
+  document.getElementById('g-rcv-log').textContent = 'Selecciona a qué clientes ofreces descuento.';
+}
+function renderRcvInvoices(){
+  const el = document.getElementById('g-rcv-invoices');
+  if(!el) return;
+  el.innerHTML = rcvInvoices.map((inv,i) => `
+    <div class="target-bar" style="cursor:pointer;${inv.discount ? 'border-left:3px solid #10b981;' : ''}" onclick="toggleRcvDiscount(${i})">
+      <span class="tlabel">${inv.client} — ${gFmt(inv.amount)}</span>
+      <span class="tval" style="font-size:12px;color:${inv.discount ? '#10b981' : '#94a3b8'}">${inv.discount ? '✓ Descuento 10%' : 'Sin descuento'}</span>
+    </div>
+  `).join('');
+}
+function toggleRcvDiscount(i){
+  playSound('click');
+  rcvInvoices[i].discount = !rcvInvoices[i].discount;
+  renderRcvInvoices();
+}
+function submitRcvDecisions(){
+  if(rcvTrim >= 4) return;
+  let collected = 0;
+  rcvInvoices.forEach(inv => {
+    if(inv.discount){
+      collected += inv.amount * 0.90 * 0.85;
+    } else {
+      const r = Math.random();
+      if(r < 0.70) collected += inv.amount;
+      else if(r < 0.90) collected += inv.amount * 0.70;
+    }
+  });
+  rcvMoney += Math.round(collected);
+  rcvTrim++;
+  if(rcvTrim < 4){
+    document.getElementById('g-rcv-trim').textContent = (rcvTrim+1)+' de 4';
+    document.getElementById('g-rcv-money').textContent = gFmt(rcvMoney);
+    document.getElementById('g-rcv-log').textContent = `T${rcvTrim}: Cobraste ${gFmt(Math.round(collected))} de facturas pendientes.`;
+  } else {
+    document.getElementById('g-rcv-money').textContent = gFmt(rcvMoney);
+    if(rcvMoney >= 80000){
+      scores.receivable = 1;
+      const s = document.getElementById('g-rcv-stars'); if(s) s.textContent = '⭐';
+      saveToLeaderboard(playerName, getTotalStars());
+      showResult('💳','¡Cobrador experto!','⭐',`Cobraste ${gFmt(rcvMoney)} de $100,000. Grupo Finanzas Plus está feliz.`);
+    } else {
+      scores.receivable = 0;
+      showResult('💳','Cobranza insuficiente','☆',`Solo cobraste ${gFmt(rcvMoney)}. Los clientes no pagaron a tiempo.`);
+    }
+  }
+}
+
+// ========== GLOSSARY DATA — INVENTARIOS ==========
+const glosarioInv = {
+  'cogs-inv': {
+    icon: '🏭',
+    title: 'Costo de Productos Vendidos (COGS)',
+    technical: 'Costos directos de producción: materia prima, mano de obra y costos indirectos. Se divide entre el inventario promedio para medir rotación.',
+    simple: 'Lo que le costó a la empresa fabricar los productos que vendió en el período.'
+  },
+  'inv-prom': {
+    icon: '📦',
+    title: 'Inventario Promedio',
+    technical: 'Promedio del inventario al inicio y al final del período. Se usa como base para medir rotación.',
+    simple: 'Cuánto producto tiene la empresa en promedio en el almacén durante el trimestre.'
+  },
+  'rot-inv': {
+    icon: '🔄',
+    title: 'Rotación de Inventario',
+    technical: 'Veces que el inventario se vende y repone en un período. Se calcula: COGS / Inventario Promedio.',
+    simple: 'Qué tan rápido se vende lo que la empresa tiene en el almacén. Más alto = mejor.'
+  },
+  dias: {
+    icon: '📅',
+    title: 'Días de Inventario',
+    technical: 'Días promedio que un producto permanece en almacén antes de venderse. Se calcula: 365 / Rotación.',
+    simple: 'Cuántos días tarda en venderse un producto desde que entra al almacén.'
+  }
+};
+
+function showGlossaryInv(term){
+  playSound('click');
+  const data = glosarioInv[term];
+  if(!data) return;
+  const panel = document.getElementById('glossary-panel-inv');
+  panel.innerHTML = `
+    <div class="gp-title"><span class="gp-icon">${data.icon}</span> ${data.title}</div>
+    <div class="gp-section"><div class="gp-label">Definición técnica</div><div class="gp-text">${data.technical}</div></div>
+    <div class="gp-section"><div class="gp-label">Explicación sencilla</div><div class="gp-text">${data.simple}</div></div>
+  `;
+  panel.classList.add('show');
+}
+
+// ========== GLOSSARY DATA — CxC ==========
+const glosarioCxc = {
+  'ventas-cred': {
+    icon: '👥',
+    title: 'Ventas a Crédito',
+    technical: 'Ventas donde el cliente paga después. Afectan directamente la rotación de CxC y los días de cobro.',
+    simple: 'Ventas donde el cliente no paga de contado sino después de unos días.'
+  },
+  'ar-prom': {
+    icon: '📋',
+    title: 'CxC Promedio',
+    technical: 'Promedio de cuentas por cobrar al inicio y final del período. Se usa como base para medir rotación.',
+    simple: 'El promedio de dinero que te deben los clientes durante el trimestre.'
+  },
+  'rot-cxc': {
+    icon: '🔄',
+    title: 'Rotación de CxC',
+    technical: 'Veces que la cartera de clientes se cobra y renueva en un período. Se calcula: Ventas a Crédito / CxC Promedio.',
+    simple: 'Qué tan rápido logras cobrar el dinero que te deben los clientes.'
+  },
+  mora: {
+    icon: '⚠️',
+    title: 'Riesgo de Mora',
+    technical: 'Probabilidad de que un cliente no pague su deuda. Un indicador alto de días de cobro incrementa el riesgo.',
+    simple: 'Qué tan probable es que un cliente no pague lo que te debe.'
+  }
+};
+
+function showGlossaryCxc(term){
+  playSound('click');
+  const data = glosarioCxc[term];
+  if(!data) return;
+  const panel = document.getElementById('glossary-panel-cxc');
+  panel.innerHTML = `
+    <div class="gp-title"><span class="gp-icon">${data.icon}</span> ${data.title}</div>
+    <div class="gp-section"><div class="gp-label">Definición técnica</div><div class="gp-text">${data.technical}</div></div>
+    <div class="gp-section"><div class="gp-label">Explicación sencilla</div><div class="gp-text">${data.simple}</div></div>
+  `;
+  panel.classList.add('show');
+}
+
+// ========== INIT ==========
+animateCounters();
+renderStaticWorkers();
+updateMenuStars();
+renderLeaderboard();
+</script>
+</body>
+</html>
