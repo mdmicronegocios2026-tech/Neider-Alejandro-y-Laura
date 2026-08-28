@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tenpomatic — Simulación Gerencial</title>
+<title>Tenpomatic — Simulación Gerencial | EBIT y Rotación</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
@@ -64,6 +64,45 @@
   h1 span{color:var(--teal);}
   h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:24px; margin:0 0 8px;}
   p.body{color:var(--ink-dim); font-size:15px; max-width:56ch;}
+
+
+  /* ===== MASCOTA GUÍA ===== */
+  .mascot-guide{
+    display:flex; align-items:center; gap:18px; margin:18px 0 20px;
+    background:linear-gradient(135deg,rgba(19,58,94,.92),rgba(16,48,77,.92));
+    border:1px solid var(--line); border-radius:var(--radius); padding:12px 18px;
+    overflow:hidden; position:relative;
+  }
+  .mascot-guide::after{
+    content:''; position:absolute; width:120px; height:120px; right:-45px; top:-55px;
+    border-radius:50%; background:rgba(47,217,196,.08); pointer-events:none;
+  }
+  .mascot-img{
+    width:150px; height:190px; object-fit:contain; object-position:center bottom;
+    flex:0 0 150px; align-self:flex-end; margin-bottom:-18px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));
+  }
+  .mascot-bubble{
+    position:relative; z-index:1; background:var(--bg); border:1px solid var(--line);
+    border-radius:14px; padding:14px 16px; flex:1;
+  }
+  .mascot-bubble::before{
+    content:''; position:absolute; left:-9px; top:30px; width:16px; height:16px;
+    background:var(--bg); border-left:1px solid var(--line); border-bottom:1px solid var(--line);
+    transform:rotate(45deg);
+  }
+  .mascot-name{
+    font-family:'Barlow Condensed',sans-serif; font-weight:800; color:var(--teal);
+    font-size:18px; margin-bottom:3px;
+  }
+  .mascot-bubble p{color:var(--ink-dim); font-size:14px; line-height:1.45; max-width:none;}
+  @media(max-width:560px){
+    .mascot-guide{gap:8px; padding:8px 10px;}
+    .mascot-img{width:105px; height:145px; flex-basis:105px; margin-bottom:-10px;}
+    .mascot-bubble{padding:11px 12px;}
+    .mascot-bubble::before{left:-7px; width:13px; height:13px; top:26px;}
+    .mascot-name{font-size:16px;}
+    .mascot-bubble p{font-size:12.5px;}
+  }
 
   /* FORMULA */
   .formula{
@@ -423,6 +462,14 @@
   <h1>¿Qué es el <span>EBIT</span>?</h1>
   <p class="body"><strong>Earnings Before Interest and Taxes</strong> — Utilidad antes de intereses e impuestos. Mide qué tan bien funciona el negocio en sí, sin mezclar deuda ni impuestos. En Tenpomatic aparece como <strong>"Utilidad Operativa"</strong>.</p>
 
+  <div class="mascot-guide">
+    <img src="mascota.png" alt="Mascota de MD, asistente de la plataforma" class="mascot-img">
+    <div class="mascot-bubble">
+      <div class="mascot-name">🐻 Tu asistente MD</div>
+      <p><strong>¡Vamos con el EBIT!</strong> Aquí observamos qué tan rentable es la operación del negocio antes de considerar intereses e impuestos.</p>
+    </div>
+  </div>
+
   <div class="metrics-row">
     <div class="metric-card" data-count="18181" data-prefix="$" data-suffix="">
       <div class="m-icon">💰</div>
@@ -472,6 +519,14 @@
   <div class="sec-label">Indicador 02</div>
   <h1>¿Qué es la <span>Rotación</span> de Personal?</h1>
   <p class="body">Es la tasa a la que los obreros abandonan la empresa cada trimestre — voluntariamente. Si no se contratan suficientes reemplazos, las cuadrillas quedan incompletas y baja la producción.</p>
+
+  <div class="mascot-guide">
+    <img src="mascota.png" alt="Mascota de MD, asistente de la plataforma" class="mascot-img">
+    <div class="mascot-bubble">
+      <div class="mascot-name">🐻 Tu asistente MD</div>
+      <p><strong>¡Ojo con la rotación!</strong> La tasa normal es 1 trabajador por cada 20, es decir, <strong>5%</strong> por área y por trimestre. Si no hay reemplazos, puede disminuir la capacidad de producción.</p>
+    </div>
+  </div>
   <p class="body" style="font-size:13px; margin-top:8px; color:var(--ink-dim);">📌 <strong>Nota de alcance:</strong> el manual Tenpomatic no define rotación de inventarios ni de cartera — el único indicador de "rotación" que contempla es el de <strong>personal</strong>, y es el que se desarrolla en esta sección.</p>
 
   <div class="metrics-row">
@@ -482,8 +537,8 @@
     </div>
     <div class="metric-card">
       <div class="m-icon">🔄</div>
-      <div class="m-value">1/20</div>
-      <div class="m-label">Rotación normal</div>
+      <div class="m-value">5%</div>
+      <div class="m-label">Rotación normal (1/20)</div>
     </div>
     <div class="metric-card">
       <div class="m-icon">🎲</div>
@@ -493,11 +548,11 @@
   </div>
 
   <h2>Fórmula de rotación</h2>
-  <div class="formula amber">Rotación normal = 1 obrero por cada 20, por área, por trimestre</div>
+  <div class="formula amber">Rotación normal = 1 obrero por cada 20 = 5%, por área, por trimestre</div>
   <p class="body" style="margin-top:4px; font-size:14px;">Además existe un componente de azar:</p>
 
   <div class="formula-visual" style="margin-top:12px;">
-    <div class="fv-item"><div class="fv-val">1/20</div><div class="fv-lbl">Normal</div></div>
+    <div class="fv-item"><div class="fv-val">5%</div><div class="fv-lbl">Normal (1/20)</div></div>
     <div class="fv-arrow">+</div>
     <div class="fv-item"><div class="fv-val">7%</div><div class="fv-lbl">Perder 1 extra</div></div>
     <div class="fv-arrow">+</div>
@@ -520,9 +575,9 @@
 
   <h2>Simulación visual</h2>
   <div class="card">
-    <p class="body" style="margin-top:-6px; margin-bottom:8px; font-size:13px;">En promedio, el Área 1 pierde ~3 obreros por trimestre. Si no contratas reemplazos, la producción se resiente.</p>
+    <p class="body" style="margin-top:-6px; margin-bottom:8px; font-size:13px;">Con 55 obreros, la tasa normal de 1/20 equivale a 2,75 obreros en términos proporcionales. Sin embargo, el simulador trabaja con obreros enteros: aplica 2 retiros normales y puede sumar 1 o 2 retiros adicionales por azar.</p>
     <div class="worker-grid" id="rot-grid-static"></div>
-    <div class="log" id="rot-static-log">55 obreros — pierdes ~2.75 por trimestre en promedio.</div>
+    <div class="log" id="rot-static-log">55 obreros — 2 retiros normales en la simulación; pueden sumarse 1 o 2 por azar.</div>
   </div>
 
   <div class="insight">
@@ -892,7 +947,7 @@ function renderStaticWorkers(){
   for(let i = 0; i < 55; i++){
     const w = document.createElement('div');
     w.className = 'worker';
-    if(i >= 52) w.style.opacity = '0.4';
+    if(i >= 53) w.style.opacity = '0.4';
     grid.appendChild(w);
   }
 }
@@ -974,8 +1029,8 @@ const gameHTML = {
     <span class="stars" id="g-rot-stars">☆</span>
   </div>
   <h2>Mantén al menos 45 obreros</h2>
-  <p class="body">Empiezas con 55. Decide cuántos contratar. El juego aplica rotación (1/20 + azar). Si quedan menos de 45, la producción colapsa.</p>
-  <div class="formula amber">Rotación normal = 1 obrero por cada 20, por área, por trimestre</div>
+  <p class="body">Empiezas con 55. Decide cuántos contratar. El juego aplica una rotación normal de 1/20 (5%) y un componente aleatorio. Si quedan menos de 45, la producción colapsa.</p>
+  <div class="formula amber">Rotación normal = 1 obrero por cada 20 = 5%, por área, por trimestre</div>
   <div class="card">
     <h3>Trimestre 9 — Decide cuántos contratar</h3>
     <div class="target-bar"><span class="tlabel">Obreros actuales:</span><span class="tval" id="g-rot-current">55</span></div>
