@@ -583,13 +583,34 @@
 
   /* RESPONSIVE */
   @media(max-width:600px){
+    .tabs-bar{overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; gap:2px;}
+    .tabs-bar::-webkit-scrollbar{display:none;}
+    .header-title{display:none;}
     .metrics-row{grid-template-columns:1fr;}
     .formula-visual{flex-direction:column; align-items:stretch;}
     .fv-arrow{transform:rotate(90deg); text-align:center;}
     .pie-wrap{justify-content:center;}
-    .tabs-bar{gap:2px;}
     .tab-btn{padding:6px 10px; font-size:12px;}
-    .header-title{display:none;}
+    .worker-grid{grid-template-columns:repeat(5,1fr);}
+    .hire-selector{flex-wrap:wrap; justify-content:center;}
+    .mini-sim .sim-row{flex-direction:column; align-items:stretch;}
+    .mini-sim .sim-input{width:100%;}
+    .dso-clock-wrap{flex-direction:column; align-items:center;}
+    .dso-clock{width:150px; height:150px;}
+    .inv-bar-label{width:80px; font-size:11px;}
+    .cxc-flow{flex-direction:column; align-items:stretch;}
+    .cxc-flow-arrow{transform:rotate(90deg); text-align:center;}
+    .inv-box .box-value{font-size:14px;}
+    .game-screen{padding:20px 12px 40px;}
+    .result-box{padding:24px 20px;}
+    .lb-name{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    .insight{flex-direction:column; gap:10px;}
+  }
+  @media(max-width:380px){
+    .tab-btn{padding:5px 8px; font-size:11px;}
+    .hval{font-size:18px;}
+    .hire-btn{width:32px; height:32px;}
+    .metric-card .m-value{font-size:22px;}
   }
 </style>
 </head>
