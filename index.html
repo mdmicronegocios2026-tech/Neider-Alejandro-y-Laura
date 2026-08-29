@@ -11,6 +11,8 @@
     --bg:#0a1f33; --panel:#10304d; --panel-2:#133a5e; --line:#23557f;
     --ink:#e8eef3; --ink-dim:#9fb6c9; --teal:#2fd9c4; --amber:#ffb84d;
     --red:#ff6b6b; --green:#6bdc8c; --radius:14px;
+    --orange:#ff9f43; --orange-light:#ffbe76; --orange-bg:rgba(255,159,67,.08);
+    --purple:#a55eea; --purple-light:#d291ff; --purple-bg:rgba(165,94,234,.08);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
@@ -68,9 +70,9 @@
 
   /* ===== MASCOTA GUÍA ===== */
   .mascot-guide{
-    display:flex; align-items:center; gap:18px; margin:18px 0 20px;
+    display:flex; align-items:center; gap:16px; margin:18px 0 20px;
     background:linear-gradient(135deg,rgba(19,58,94,.92),rgba(16,48,77,.92));
-    border:1px solid var(--line); border-radius:var(--radius); padding:12px 18px;
+    border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px;
     overflow:hidden; position:relative;
   }
   .mascot-guide::after{
@@ -78,8 +80,8 @@
     border-radius:50%; background:rgba(47,217,196,.08); pointer-events:none;
   }
   .mascot-img{
-    width:150px; height:190px; object-fit:contain; object-position:center bottom;
-    flex:0 0 150px; align-self:flex-end; margin-bottom:-18px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));
+    width:190px; height:auto; object-fit:contain; object-position:center bottom;
+    flex:0 0 190px; align-self:flex-end; margin-bottom:-12px; filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));
   }
   .mascot-bubble{
     position:relative; z-index:1; background:var(--bg); border:1px solid var(--line);
@@ -92,16 +94,16 @@
   }
   .mascot-name{
     font-family:'Barlow Condensed',sans-serif; font-weight:800; color:var(--teal);
-    font-size:18px; margin-bottom:3px;
+    font-size:17px; margin-bottom:3px;
   }
-  .mascot-bubble p{color:var(--ink-dim); font-size:14px; line-height:1.45; max-width:none;}
+  .mascot-bubble p{color:var(--ink-dim); font-size:13.5px; line-height:1.45; max-width:none;}
   @media(max-width:560px){
-    .mascot-guide{gap:8px; padding:8px 10px;}
-    .mascot-img{width:105px; height:145px; flex-basis:105px; margin-bottom:-10px;}
+    .mascot-guide{gap:10px; padding:10px 12px;}
+    .mascot-img{width:140px; height:auto; flex-basis:140px; margin-bottom:-8px;}
     .mascot-bubble{padding:11px 12px;}
     .mascot-bubble::before{left:-7px; width:13px; height:13px; top:26px;}
-    .mascot-name{font-size:16px;}
-    .mascot-bubble p{font-size:12.5px;}
+    .mascot-name{font-size:15px;}
+    .mascot-bubble p{font-size:12px;}
   }
 
   /* FORMULA */
@@ -422,6 +424,158 @@
   @keyframes countUp{from{opacity:0.5;}to{opacity:1;}}
   .shake{animation:shake .3s ease;}
 
+  /* ===== INVENTORY BOX FORMULA ===== */
+  .inv-formula{
+    display:flex; flex-direction:column; gap:0; margin:18px 0; perspective:800px;
+  }
+  .inv-box{
+    display:flex; align-items:center; gap:12px; padding:14px 18px;
+    background:var(--panel); border:2px solid var(--orange);
+    border-radius:12px; margin-bottom:-6px; position:relative; z-index:1;
+    transition:all .3s; transform-origin:bottom center;
+    animation:boxDrop .5s ease backwards;
+  }
+  .inv-box:nth-child(1){animation-delay:0s;}
+  .inv-box:nth-child(2){animation-delay:.12s;}
+  .inv-box:nth-child(3){animation-delay:.24s;}
+  .inv-box:nth-child(4){animation-delay:.36s;}
+  .inv-box:nth-child(5){animation-delay:.48s; border-color:var(--orange); background:var(--orange-bg);}
+  .inv-box:hover{transform:translateX(6px); border-color:var(--orange-light); box-shadow:0 4px 16px rgba(255,159,67,.2);}
+  .inv-box .box-icon{font-size:24px; flex-shrink:0;}
+  .inv-box .box-content{flex:1;}
+  .inv-box .box-label{font-size:12px; color:var(--ink-dim); margin-bottom:2px;}
+  .inv-box .box-value{font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:700; color:var(--ink);}
+  .inv-box .box-arrow{
+    position:absolute; right:16px; top:50%; transform:translateY(-50%);
+    font-size:18px; color:var(--orange); font-weight:700;
+  }
+  .inv-box.result .box-value{color:var(--orange);}
+  @keyframes boxDrop{from{opacity:0; transform:translateY(-20px) rotateX(10deg);}to{opacity:1; transform:none;}}
+
+  /* ===== CxC INVOICE FLOW ===== */
+  .cxc-flow{
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+    margin:18px 0; padding:20px; background:var(--panel);
+    border:1px solid var(--line); border-radius:var(--radius);
+  }
+  .cxc-invoice{
+    text-align:center; padding:14px 16px; background:var(--panel-2);
+    border:2px solid var(--purple); border-radius:10px; min-width:100px;
+    transition:all .3s; position:relative; overflow:hidden;
+    animation:invoiceSlide .5s ease backwards;
+  }
+  .cxc-invoice:nth-child(1){animation-delay:0s;}
+  .cxc-invoice:nth-child(3){animation-delay:.15s;}
+  .cxc-invoice:nth-child(5){animation-delay:.3s;}
+  .cxc-invoice::before{
+    content:'📄'; position:absolute; top:4px; right:6px; font-size:10px; opacity:.3;
+  }
+  .cxc-invoice:hover{border-color:var(--purple-light); transform:translateY(-3px); box-shadow:0 4px 16px rgba(165,94,234,.25);}
+  .cxc-invoice .inv-val{
+    font-family:'IBM Plex Mono',monospace; font-size:16px;
+    font-weight:700; color:var(--ink);
+  }
+  .cxc-invoice .inv-lbl{font-size:11px; color:var(--ink-dim); margin-top:3px;}
+  .cxc-flow-arrow{
+    font-size:22px; color:var(--purple); flex-shrink:0;
+    animation:flowPulse 1.5s ease infinite;
+  }
+  .cxc-invoice.result{border-color:var(--purple); background:var(--purple-bg); border-width:3px;}
+  .cxc-invoice.result .inv-val{color:var(--purple); font-size:20px;}
+  @keyframes invoiceSlide{from{opacity:0; transform:translateX(-30px);}to{opacity:1; transform:none;}}
+  @keyframes flowPulse{0%,100%{opacity:.6;transform:translateX(0);}50%{opacity:1;transform:translateX(4px);}}
+
+  /* ===== DSO CLOCK ===== */
+  .dso-clock-wrap{display:flex; align-items:center; gap:28px; margin:18px 0; flex-wrap:wrap; justify-content:center;}
+  .dso-clock{
+    width:180px; height:180px; border-radius:50%; position:relative; flex-shrink:0;
+    background:conic-gradient(var(--purple) 0deg, var(--purple) calc(var(--dso-pct,25) * 3.6deg), var(--panel-2) calc(var(--dso-pct,25) * 3.6deg));
+    display:flex; align-items:center; justify-content:center;
+    transition:background .6s ease;
+  }
+  .dso-clock::after{
+    content:''; position:absolute; inset:24px; border-radius:50%;
+    background:var(--panel); display:flex; align-items:center; justify-content:center;
+  }
+  .dso-clock-center{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; z-index:1;
+  }
+  .dso-clock-center .dso-days{
+    font-family:'IBM Plex Mono',monospace; font-size:32px; font-weight:700; color:var(--purple);
+  }
+  .dso-clock-center .dso-label{font-size:11px; color:var(--ink-dim); margin-top:2px;}
+  .dso-legend{display:flex; flex-direction:column; gap:8px;}
+  .dso-legend-item{display:flex; align-items:center; gap:8px; font-size:13px;}
+  .dso-dot{width:12px; height:12px; border-radius:3px; flex-shrink:0;}
+
+  /* ===== INVENTORY BARS ===== */
+  .inv-bars{display:flex; flex-direction:column; gap:8px; margin:14px 0;}
+  .inv-bar-row{display:flex; align-items:center; gap:10px;}
+  .inv-bar-label{font-size:12px; color:var(--ink-dim); width:110px; text-align:right; flex-shrink:0;}
+  .inv-bar-track{flex:1; height:24px; background:var(--panel-2); border-radius:6px; overflow:hidden; position:relative;}
+  .inv-bar-fill{height:100%; border-radius:6px; transition:width .8s cubic-bezier(.22,1,.36,1); display:flex; align-items:center; padding-left:8px;}
+  .inv-bar-fill span{font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; color:var(--bg); white-space:nowrap;}
+
+  /* ===== MINI SIMULATOR ===== */
+  .mini-sim{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; margin:18px 0;
+  }
+  .mini-sim h4{
+    font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700;
+    margin:0 0 12px; display:flex; align-items:center; gap:8px;
+  }
+  .mini-sim h4 .sim-icon{font-size:18px;}
+  .mini-sim .sim-row{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap;}
+  .mini-sim .sim-label{font-size:13px; color:var(--ink-dim); min-width:120px;}
+  .mini-sim .sim-input{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:8px;
+    color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:14px;
+    padding:8px 12px; width:140px; outline:none; transition:border-color .2s;
+  }
+  .mini-sim .sim-input:focus{border-color:var(--purple);}
+  .mini-sim.orange .sim-input:focus{border-color:var(--orange);}
+  .mini-sim .sim-result{
+    display:flex; align-items:baseline; gap:8px; margin-top:12px;
+    padding:12px 14px; background:var(--panel-2); border:1px solid var(--line);
+    border-radius:10px;
+  }
+  .mini-sim .sim-result .sr-label{font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.06em;}
+  .mini-sim .sim-result .sr-val{font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; color:var(--purple);}
+  .mini-sim.orange .sim-result .sr-val{color:var(--orange);}
+  .mini-sim .sim-note{font-size:12px; color:var(--ink-dim); margin-top:8px; font-style:italic;}
+
+  /* ===== MASCOT INVENTORY/CxC ===== */
+  .mascot-rot .mascot-name{color:var(--amber) !important;}
+  .mascot-rot .mascot-bubble{border-color:var(--amber);}
+  .mascot-rot .mascot-bubble::before{border-color:var(--amber);}
+  .mascot-guide.mascot-ebit{padding:10px 14px !important; gap:12px !important; margin:14px 0 16px !important;}
+  .mascot-guide.mascot-ebit .mascot-img{
+    width:130px !important; height:166px !important; flex:0 0 130px !important;
+    margin-bottom:0 !important; object-fit:cover !important; object-position:top center !important;
+    border-radius:10px;
+  }
+  .mascot-guide.mascot-ebit .mascot-name{font-size:16px !important;}
+  .mascot-guide.mascot-ebit .mascot-bubble{padding:10px 12px !important;}
+  .mascot-guide.mascot-ebit .mascot-bubble p{font-size:12.5px !important;}
+  .mascot-inv .mascot-name{color:var(--orange) !important;}
+  .mascot-inv .mascot-bubble{border-color:var(--orange);}
+  .mascot-inv .mascot-bubble::before{border-color:var(--orange);}
+  .mascot-cxc .mascot-name{color:var(--purple) !important;}
+  .mascot-cxc .mascot-bubble{border-color:var(--purple);}
+  .mascot-cxc .mascot-bubble::before{border-color:var(--purple);}
+
+  /* ===== INSIGHT VARIANTS ===== */
+  .insight.insight-orange{border-left-color:var(--orange);}
+  .insight.insight-orange .i-icon{color:var(--orange);}
+  .insight.insight-purple{border-left-color:var(--purple);}
+  .insight.insight-purple .i-icon{color:var(--purple);}
+
+  /* ===== FORMULA LABEL VARIANTS ===== */
+  .formula.formula-orange{border-left-color:var(--orange); background:var(--orange-bg);}
+  .formula.formula-purple{border-left-color:var(--purple); background:var(--purple-bg);}
+
   footer{
     text-align:center; color:var(--ink-dim); font-size:11.5px;
     font-family:'IBM Plex Mono',monospace; padding-top:20px;
@@ -462,8 +616,8 @@
   <h1>¿Qué es el <span>EBIT</span>?</h1>
   <p class="body"><strong>Earnings Before Interest and Taxes</strong> — Utilidad antes de intereses e impuestos. Mide qué tan bien funciona el negocio en sí, sin mezclar deuda ni impuestos. En Tenpomatic aparece como <strong>"Utilidad Operativa"</strong>.</p>
 
-  <div class="mascot-guide">
-    <img src="mascota.png" alt="Mascota de MD, asistente de la plataforma" class="mascot-img">
+  <div class="mascot-guide mascot-ebit">
+    <img src="mascota_2_loop_altacalidad.gif" alt="Mascota de MD, asistente de la plataforma" class="mascot-img">
     <div class="mascot-bubble">
       <div class="mascot-name">🐻 Tu asistente MD</div>
       <p><strong>¡Vamos con el EBIT!</strong> Aquí observamos qué tan rentable es la operación del negocio antes de considerar intereses e impuestos.</p>
@@ -518,16 +672,17 @@
 <div class="tab-content" id="tab-rotacion">
   <div class="sec-label">Indicador 02</div>
   <h1>¿Qué es la <span>Rotación</span> de Personal?</h1>
-  <p class="body">Es la tasa a la que los obreros abandonan la empresa cada trimestre — voluntariamente. Si no se contratan suficientes reemplazos, las cuadrillas quedan incompletas y baja la producción.</p>
+  <p class="body">Es la tasa a la que los obreros abandonan la empresa cada trimestre voluntariamente. Si no se contratan suficientes reemplazos, las cuadrillas quedan incompletas y baja la producción.</p>
 
-  <div class="mascot-guide">
-    <img src="mascota.png" alt="Mascota de MD, asistente de la plataforma" class="mascot-img">
+  <div class="mascot-guide mascot-rot">
+    <img src="oso_construccion_loop_altacalidad.gif" alt="MD — Jefe de Cuadrilla" class="mascot-img">
     <div class="mascot-bubble">
-      <div class="mascot-name">🐻 Tu asistente MD</div>
-      <p><strong>¡Ojo con la rotación!</strong> La tasa normal es 1 trabajador por cada 20, es decir, <strong>5%</strong> por área y por trimestre. Si no hay reemplazos, puede disminuir la capacidad de producción.</p>
+      <div class="mascot-name">👷 MD — Jefe de Cuadrilla</div>
+      <p><strong>¡Bienvenido a la obra!</strong> Imagina que eres el jefe de personal de Industrias Tempo. Tienes obreros que pueden irse en cualquier momento. ¡Tu trabajo es mantener la cuadrilla completa para que la producción no pare!</p>
     </div>
   </div>
-  <p class="body" style="font-size:13px; margin-top:8px; color:var(--ink-dim);">📌 <strong>Nota de alcance:</strong> el manual Tenpomatic no define rotación de inventarios ni de cartera — el único indicador de "rotación" que contempla es el de <strong>personal</strong>, y es el que se desarrolla en esta sección.</p>
+
+  <p class="body" style="font-size:13px; margin-top:8px; color:var(--ink-dim);">📌 <strong>Nota de alcance:</strong> el manual Tenpomatic no define rotación de inventarios ni de cartera el único indicador de "rotación" que contempla es el de <strong>personal</strong>, y es el que se desarrolla en esta sección.</p>
 
   <div class="metrics-row">
     <div class="metric-card" data-count="55" data-prefix="" data-suffix="">
@@ -588,9 +743,17 @@
 
 <!-- ========== TAB: INVENTARIOS ========== -->
 <div class="tab-content" id="tab-inventarios">
-  <div class="sec-label">Indicador 03</div>
-  <h1>¿Qué es la <span>Rotación de Inventarios</span>?</h1>
+  <div class="sec-label" style="color:var(--orange);">Indicador 03</div>
+  <h1>¿Qué es la <span style="color:var(--orange);">Rotación de Inventarios</span>?</h1>
   <p class="body">Mide cuántas veces una empresa vende y repone su stock en un periodo determinado. Cuanto más alto, más eficiente es la gestión del inventario.</p>
+
+  <div class="mascot-guide mascot-inv">
+    <img src="oso_inventario_loop_altacalidad.gif" alt="MD — Gerente de Almacén" class="mascot-img">
+    <div class="mascot-bubble">
+      <div class="mascot-name">📦 MD — Gerente de Almacén</div>
+      <p><strong>¡Bienvenido al almacén!</strong> Imagina que eres el gerente de Industrias Tempo. Tu trabajo es que los productos no se acumulen ni se agoten. ¡Vamos a medir qué tan rápido se vende tu stock!</p>
+    </div>
+  </div>
 
   <div class="metrics-row">
     <div class="metric-card" data-count="8" data-prefix="" data-suffix="x">
@@ -610,46 +773,99 @@
     </div>
   </div>
 
-  <h2>Fórmula visual</h2>
-  <div class="formula-visual" style="border-radius:12px 12px 0 0;">
-    <div class="fv-item clickable" data-term="cogs-inv" onclick="showGlossaryInv('cogs-inv')"><div class="fv-val">$420,633</div><div class="fv-lbl">Costo Ventas (COGS)</div></div>
-    <div class="fv-arrow">÷</div>
-    <div class="fv-item clickable" data-term="inv-prom" onclick="showGlossaryInv('inv-prom')"><div class="fv-val">$150,000</div><div class="fv-lbl">Inventario Promedio</div></div>
-    <div class="fv-arrow">=</div>
-    <div class="fv-item result clickable" data-term="rot-inv" onclick="showGlossaryInv('rot-inv')"><div class="fv-val">2.8x</div><div class="fv-lbl">Rotación</div></div>
+  <h2 style="color:var(--orange);">📐 Fórmula — Cajas del Almacén</h2>
+  <div class="inv-formula">
+    <div class="inv-box clickable" onclick="showGlossaryInv('cogs-inv')">
+      <span class="box-icon">🏭</span>
+      <div class="box-content">
+        <div class="box-label">Costo de Productos Vendidos (COGS)</div>
+        <div class="box-value">$420,633</div>
+      </div>
+      <span class="box-arrow">÷</span>
+    </div>
+    <div class="inv-box clickable" onclick="showGlossaryInv('inv-prom')">
+      <span class="box-icon">📦</span>
+      <div class="box-content">
+        <div class="box-label">Inventario Promedio</div>
+        <div class="box-value">$150,000</div>
+      </div>
+      <span class="box-arrow">=</span>
+    </div>
+    <div class="inv-box result clickable" onclick="showGlossaryInv('rot-inv')">
+      <span class="box-icon">🔄</span>
+      <div class="box-content">
+        <div class="box-label">Rotación de Inventario</div>
+        <div class="box-value">2.8x</div>
+      </div>
+    </div>
   </div>
   <div class="glossary-panel" id="glossary-panel-inv"></div>
 
-  <h2>Días de inventario</h2>
-  <div class="formula amber">Días = 365 ÷ Rotación de inventario</div>
+  <div class="formula formula-orange" style="margin-top:16px;">📅 Días = 365 ÷ Rotación de inventario</div>
   <p class="body" style="margin-top:4px; font-size:14px;">Convierte la rotación en días para entender cuánto tarda en venderse el stock.</p>
 
-  <h2>Referencias por sector</h2>
+  <h2 style="color:var(--orange);">📊 Referencias por sector</h2>
   <div class="card">
-    <div class="pie-wrap">
-      <div class="pie" style="background:conic-gradient(var(--green) 0% 60%, var(--amber) 60% 85%, var(--red) 85% 100%);">
-        <span class="pie-center">8x</span>
+    <div class="inv-bars" id="inv-sector-bars">
+      <div class="inv-bar-row">
+        <span class="inv-bar-label">Retail alimentario</span>
+        <div class="inv-bar-track"><div class="inv-bar-fill" style="width:0%;background:var(--green);" data-width="100%"><span>10-15x</span></div></div>
       </div>
-      <div class="pie-legend">
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Retail alimentario — <strong>10-15x</strong></span></div>
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Retail moda — <strong>6-9x</strong></span></div>
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--amber);"></div><span>Manufactura — <strong>4-7x</strong></span></div>
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--red);"></div><span>Automoción — <strong>2-5x</strong></span></div>
+      <div class="inv-bar-row">
+        <span class="inv-bar-label">Retail moda</span>
+        <div class="inv-bar-track"><div class="inv-bar-fill" style="width:0%;background:var(--green);" data-width="60%"><span>6-9x</span></div></div>
+      </div>
+      <div class="inv-bar-row">
+        <span class="inv-bar-label">Manufactura</span>
+        <div class="inv-bar-track"><div class="inv-bar-fill" style="width:0%;background:var(--orange);" data-width="47%"><span>4-7x</span></div></div>
+      </div>
+      <div class="inv-bar-row">
+        <span class="inv-bar-label">Automoción</span>
+        <div class="inv-bar-track"><div class="inv-bar-fill" style="width:0%;background:var(--red);" data-width="33%"><span>2-5x</span></div></div>
       </div>
     </div>
   </div>
 
-  <div class="insight">
-    <div class="i-icon">💡</div>
-    <div class="i-text"><strong>¿Por qué importa?</strong> Un inventario que no se vende <strong>inmoviliza capital</strong> y genera costos de almacenamiento (20-30% del valor al año). Pero demasiada rotación puede significar <strong>faltantes</strong> y clientes perdidos.</div>
+  <div class="mini-sim orange">
+    <h4><span class="sim-icon">🧮</span> Calculadora de días de inventario</h4>
+    <div class="sim-row">
+      <span class="sim-label">COGS (Costo ventas):</span>
+      <input type="number" class="sim-input" id="sim-inv-cogs" value="420633" oninput="calcInvDays()">
+    </div>
+    <div class="sim-row">
+      <span class="sim-label">Inventario promedio:</span>
+      <input type="number" class="sim-input" id="sim-inv-avg" value="150000" oninput="calcInvDays()">
+    </div>
+    <div class="sim-result">
+      <span class="sr-label">Rotación:</span>
+      <span class="sr-val" id="sim-inv-rot">2.8x</span>
+    </div>
+    <div class="sim-result" style="margin-top:6px;">
+      <span class="sr-label">Días de inventario:</span>
+      <span class="sr-val" id="sim-inv-days">130 días</span>
+    </div>
+    <div class="sim-note">💡 Prueba cambiar los valores para ver cómo cambia la rotación en tiempo real.</div>
+  </div>
+
+  <div class="insight insight-orange">
+    <div class="i-icon">📦⚠️</div>
+    <div class="i-text"><strong>¿Por qué importa?</strong> Un inventario que no se vende <strong>inmoviliza capital</strong> y genera costos de almacenamiento (20-30% del valor al año). Ejemplo: si tienes $100,000 en inventario sin vender, pierdes $20,000-$30,000 al año solo en almacenamiento. Pero demasiada rotación puede significar <strong>faltantes</strong> y clientes perdidos.</div>
   </div>
 </div>
 
 <!-- ========== TAB: CUENTAS POR COBRAR ========== -->
 <div class="tab-content" id="tab-cxc">
-  <div class="sec-label">Indicador 04</div>
-  <h1>¿Qué es la <span>Rotación de CxC</span>?</h1>
+  <div class="sec-label" style="color:var(--purple);">Indicador 04</div>
+  <h1>¿Qué es la <span style="color:var(--purple);">Rotación de CxC</span>?</h1>
   <p class="body">Mide cuántas veces la empresa cobra sus facturas pendientes en un periodo. Indica qué tan eficiente es la gestión de cobranzas y el crédito otorgado a clientes.</p>
+
+  <div class="mascot-guide mascot-cxc">
+    <img src="oso_papeles_loop_altacalidad.gif" alt="MD — Cobrador Experto" class="mascot-img">
+    <div class="mascot-bubble">
+      <div class="mascot-name">💳 MD — Cobrador Experto</div>
+      <p><strong>¡Hora de cobrar!</strong> Imagina que eres el gerente de cobranzas de Grupo Finanzas Plus. Tienes facturas pendientes y necesitas que los clientes paguen. ¡Vamos a medir qué tan eficiente eres cobrando!</p>
+    </div>
+  </div>
 
   <div class="metrics-row">
     <div class="metric-card" data-count="10" data-prefix="" data-suffix="x">
@@ -669,38 +885,70 @@
     </div>
   </div>
 
-  <h2>Fórmula visual</h2>
-  <div class="formula-visual" style="border-radius:12px 12px 0 0;">
-    <div class="fv-item clickable" data-term="ventas-cred" onclick="showGlossaryCxc('ventas-cred')"><div class="fv-val">$500,000</div><div class="fv-lbl">Ventas a Crédito</div></div>
-    <div class="fv-arrow">÷</div>
-    <div class="fv-item clickable" data-term="ar-prom" onclick="showGlossaryCxc('ar-prom')"><div class="fv-val">$50,000</div><div class="fv-lbl">CxC Promedio</div></div>
-    <div class="fv-arrow">=</div>
-    <div class="fv-item result clickable" data-term="rot-cxc" onclick="showGlossaryCxc('rot-cxc')"><div class="fv-val">10x</div><div class="fv-lbl">Rotación</div></div>
+  <h2 style="color:var(--purple);">🧾 Fórmula — Flujo de Cobranzas</h2>
+  <div class="cxc-flow">
+    <div class="cxc-invoice clickable" onclick="showGlossaryCxc('ventas-cred')">
+      <div class="inv-val">$500,000</div>
+      <div class="inv-lbl">Ventas a Crédito</div>
+    </div>
+    <div class="cxc-flow-arrow">÷</div>
+    <div class="cxc-invoice clickable" onclick="showGlossaryCxc('ar-prom')">
+      <div class="inv-val">$50,000</div>
+      <div class="inv-lbl">CxC Promedio</div>
+    </div>
+    <div class="cxc-flow-arrow">=</div>
+    <div class="cxc-invoice result clickable" onclick="showGlossaryCxc('rot-cxc')">
+      <div class="inv-val">10x</div>
+      <div class="inv-lbl">Rotación CxC</div>
+    </div>
   </div>
   <div class="glossary-panel" id="glossary-panel-cxc"></div>
 
-  <h2>Días de cobro (DSO)</h2>
-  <div class="formula amber">DSO = 365 ÷ Rotación de cuentas por cobrar</div>
+  <div class="formula formula-purple" style="margin-top:16px;">⏱️ DSO = 365 ÷ Rotación de cuentas por cobrar</div>
   <p class="body" style="margin-top:4px; font-size:14px;">Convierte la rotación en días para saber cuánto tardan tus clientes en pagar.</p>
 
-  <h2>Referencias por sector</h2>
+  <h2 style="color:var(--purple);">🕐 DSO por sector</h2>
   <div class="card">
-    <div class="pie-wrap">
-      <div class="pie" style="background:conic-gradient(var(--green) 0% 65%, var(--amber) 65% 90%, var(--red) 90% 100%);">
-        <span class="pie-center">10x</span>
+    <div class="dso-clock-wrap">
+      <div class="dso-clock" id="dso-clock" style="--dso-pct:28;">
+        <div class="dso-clock-center">
+          <span class="dso-days" id="dso-days-val">36</span>
+          <span class="dso-label">días promedio</span>
+        </div>
       </div>
-      <div class="pie-legend">
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Retail — <strong>10-14x</strong></span></div>
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--green);"></div><span>Manufactura — <strong>7-10x</strong></span></div>
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--amber);"></div><span>Tecnología — <strong>5-9x</strong></span></div>
-        <div class="pie-legend-item"><div class="pie-dot" style="background:var(--red);"></div><span>Construcción — <strong>2-5x</strong></span></div>
+      <div class="dso-legend">
+        <div class="dso-legend-item"><div class="dso-dot" style="background:var(--green);"></div><span>Retail — <strong>10-14x (26-36 días)</strong></span></div>
+        <div class="dso-legend-item"><div class="dso-dot" style="background:var(--green);"></div><span>Manufactura — <strong>7-10x (37-52 días)</strong></span></div>
+        <div class="dso-legend-item"><div class="dso-dot" style="background:var(--purple);"></div><span>Tecnología — <strong>5-9x (41-73 días)</strong></span></div>
+        <div class="dso-legend-item"><div class="dso-dot" style="background:var(--red);"></div><span>Construcción — <strong>2-5x (73-183 días)</strong></span></div>
       </div>
     </div>
   </div>
 
-  <div class="insight">
-    <div class="i-icon">💡</div>
-    <div class="i-text"><strong>¿Por qué importa?</strong> Un índice bajo significa que tus clientes <strong>tardan en pagar</strong>, inmovilizando tu efectivo. Un índice demasiado alto puede significar que tus condiciones de crédito son <strong>demasiado estrictas</strong> y estás perdiendo ventas.</div>
+  <div class="mini-sim">
+    <h4><span class="sim-icon">🧮</span> Calculadora de días de cobro (DSO)</h4>
+    <div class="sim-row">
+      <span class="sim-label">Ventas a crédito:</span>
+      <input type="number" class="sim-input" id="sim-cxc-sales" value="500000" oninput="calcCxcDSO()">
+    </div>
+    <div class="sim-row">
+      <span class="sim-label">CxC promedio:</span>
+      <input type="number" class="sim-input" id="sim-cxc-avg" value="50000" oninput="calcCxcDSO()">
+    </div>
+    <div class="sim-result">
+      <span class="sr-label">Rotación CxC:</span>
+      <span class="sr-val" id="sim-cxc-rot">10.0x</span>
+    </div>
+    <div class="sim-result" style="margin-top:6px;">
+      <span class="sr-label">Días de cobro (DSO):</span>
+      <span class="sr-val" id="sim-cxc-dso">37 días</span>
+    </div>
+    <div class="sim-note">💡 Si el DSO es alto, tus clientes tardan mucho en pagar. Si es muy bajo, tal vez tus condiciones de crédito son demasiado estrictas.</div>
+  </div>
+
+  <div class="insight insight-purple">
+    <div class="i-icon">💳⏰</div>
+    <div class="i-text"><strong>¿Por qué importa?</strong> Un índice bajo significa que tus clientes <strong>tardan en pagar</strong>, inmovilizando tu efectivo. Ejemplo: si un cliente te debe $10,000 y tarda 90 días en pagar, podrías haber reinvertido ese dinero 3 veces en el año. Un índice demasiado alto puede significar que tus condiciones de crédito son <strong>demasiado estrictas</strong> y estás perdiendo ventas.</div>
   </div>
 </div>
 
@@ -802,8 +1050,8 @@ function switchTab(tab){
   // Init tab content
   if(tab === 'ebit') animateCounters();
   if(tab === 'rotacion'){ animateCounters(); renderStaticWorkers(); }
-  if(tab === 'inventarios'){ animateCounters(); }
-  if(tab === 'cxc'){ animateCounters(); }
+  if(tab === 'inventarios'){ animateCounters(); animateInvBars(); }
+  if(tab === 'cxc'){ animateCounters(); calcCxcDSO(); }
   if(tab === 'jugar'){ updateMenuStars(); renderLeaderboard(); }
 }
 
@@ -1629,6 +1877,43 @@ animateCounters();
 renderStaticWorkers();
 updateMenuStars();
 renderLeaderboard();
+
+// ========== INVENTORY BARS ANIMATION ==========
+function animateInvBars(){
+  document.querySelectorAll('.inv-bar-fill').forEach(bar => {
+    const target = bar.dataset.width;
+    if(target){
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = target; }, 200);
+    }
+  });
+}
+
+// ========== MINI SIMULATOR: INVENTORY DAYS ==========
+function calcInvDays(){
+  const cogs = parseFloat(document.getElementById('sim-inv-cogs').value) || 0;
+  const avg = parseFloat(document.getElementById('sim-inv-avg').value) || 1;
+  const rotation = cogs / avg;
+  const days = 365 / rotation;
+  document.getElementById('sim-inv-rot').textContent = rotation.toFixed(1) + 'x';
+  document.getElementById('sim-inv-days').textContent = Math.round(days) + ' días';
+}
+
+// ========== MINI SIMULATOR: CxC DSO ==========
+function calcCxcDSO(){
+  const sales = parseFloat(document.getElementById('sim-cxc-sales').value) || 0;
+  const avg = parseFloat(document.getElementById('sim-cxc-avg').value) || 1;
+  const rotation = sales / avg;
+  const dso = 365 / rotation;
+  document.getElementById('sim-cxc-rot').textContent = rotation.toFixed(1) + 'x';
+  document.getElementById('sim-cxc-dso').textContent = Math.round(dso) + ' días';
+  // Update clock visual
+  const pct = Math.min(100, (dso / 365) * 100);
+  const clock = document.getElementById('dso-clock');
+  if(clock) clock.style.setProperty('--dso-pct', pct);
+  const daysVal = document.getElementById('dso-days-val');
+  if(daysVal) daysVal.textContent = Math.round(dso);
+}
 </script>
 </body>
 </html>
