@@ -536,6 +536,7 @@
   }
   .mini-sim .sim-input:focus{border-color:var(--purple);}
   .mini-sim.orange .sim-input:focus{border-color:var(--orange);}
+  .mini-sim.amber .sim-input:focus{border-color:var(--amber);}
   .mini-sim .sim-result{
     display:flex; align-items:baseline; gap:8px; margin-top:12px;
     padding:12px 14px; background:var(--panel-2); border:1px solid var(--line);
@@ -544,6 +545,7 @@
   .mini-sim .sim-result .sr-label{font-size:12px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.06em;}
   .mini-sim .sim-result .sr-val{font-family:'IBM Plex Mono',monospace; font-size:24px; font-weight:700; color:var(--purple);}
   .mini-sim.orange .sim-result .sr-val{color:var(--orange);}
+  .mini-sim.amber .sim-result .sr-val{color:var(--amber);}
   .mini-sim .sim-note{font-size:12px; color:var(--ink-dim); margin-top:8px; font-style:italic;}
 
   /* ===== MASCOT INVENTORY/CxC ===== */
@@ -612,6 +614,277 @@
     .hire-btn{width:32px; height:32px;}
     .metric-card .m-value{font-size:22px;}
   }
+
+  /* ===== INVENTORY SIMULATOR ===== */
+  .sim-top-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:12px 0; border-bottom:1px solid var(--line); margin-bottom:16px;
+  }
+  .sim-top-bar .back{cursor:pointer; color:var(--ink-dim); font-size:14px; transition:color .2s;}
+  .sim-top-bar .back:hover{color:var(--teal);}
+  .sim-top-bar .sim-title{
+    font-family:'Barlow Condensed',sans-serif; font-weight:700;
+    font-size:16px; color:var(--orange); flex:1;
+  }
+  .preset-bar{
+    display:flex; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;
+  }
+  .preset-bar select{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:8px;
+    color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-size:13px;
+    padding:7px 10px; outline:none; cursor:pointer; min-width:180px;
+  }
+  .preset-bar select:focus{border-color:var(--orange);}
+  .preset-bar .preset-btn{
+    font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:12px;
+    padding:7px 12px; border-radius:8px; border:1px solid var(--line);
+    cursor:pointer; transition:all .15s; white-space:nowrap;
+  }
+  .preset-bar .preset-btn.save{background:var(--orange); color:var(--bg); border-color:var(--orange);}
+  .preset-bar .preset-btn.save:hover{filter:brightness(1.1);}
+  .preset-bar .preset-btn.del{background:transparent; color:var(--red); border-color:var(--red);}
+  .preset-bar .preset-btn.del:hover{background:rgba(255,107,107,.1);}
+
+  .preset-list{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+  .preset-list:empty{display:none;}
+  .preset-item{
+    display:flex; align-items:center; gap:6px;
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:6px 10px; font-size:13px; transition:all .2s;
+  }
+  .preset-item:hover{border-color:var(--orange);}
+  .preset-item .pi-icon{font-size:14px;}
+  .preset-item .pi-name{color:var(--ink); font-family:'IBM Plex Sans',sans-serif; font-weight:500;}
+  .preset-item .pi-del{
+    width:22px; height:22px; border-radius:50%; border:1px solid var(--red);
+    background:transparent; color:var(--red); font-size:12px; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:all .15s; line-height:1; padding:0;
+  }
+  .preset-item .pi-del:hover{background:var(--red); color:var(--bg);}
+
+  /* ===== RECEIVABLE SIMULATOR ===== */
+  .rcv-client-list{display:flex; flex-direction:column; gap:6px; margin-bottom:12px;}
+  .rcv-client-item{
+    display:flex; align-items:center; gap:10px; padding:10px 14px;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    transition:all .2s;
+  }
+  .rcv-client-item:hover{border-color:var(--purple);}
+  .rcv-client-item .rcv-cname{
+    background:transparent; border:none; color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:500;
+    flex:1; outline:none; min-width:80px;
+  }
+  .rcv-client-item .rcv-cname:focus{color:var(--purple);}
+  .rcv-client-item .rcv-camount{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:6px;
+    color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:14px;
+    font-weight:600; padding:6px 10px; width:120px; text-align:right; outline:none;
+  }
+  .rcv-client-item .rcv-camount:focus{border-color:var(--purple);}
+  .rcv-client-item .rcv-cdel{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--red);
+    background:transparent; color:var(--red); font-size:13px; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:all .15s; flex-shrink:0; padding:0;
+  }
+  .rcv-client-item .rcv-cdel:hover{background:var(--red); color:var(--bg);}
+  .rcv-add-btn{
+    display:flex; align-items:center; gap:6px; padding:8px 14px;
+    background:transparent; border:1px dashed var(--purple); border-radius:10px;
+    color:var(--purple); font-family:'IBM Plex Sans',sans-serif; font-size:13px;
+    font-weight:600; cursor:pointer; transition:all .2s; width:100%;
+    justify-content:center;
+  }
+  .rcv-add-btn:hover{background:rgba(165,94,234,.08); border-style:solid;}
+
+  .rcv-invoice-toggle{
+    cursor:pointer; transition:all .2s; position:relative;
+  }
+  .rcv-invoice-toggle:hover{border-color:var(--purple-light);}
+
+  .rcv-prob-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px;
+  }
+  .rcv-prob-item{
+    text-align:center; padding:10px; background:var(--panel); border:1px solid var(--line);
+    border-radius:10px;
+  }
+  .rcv-prob-item .rp-val{
+    font-family:'IBM Plex Mono',monospace; font-size:18px; font-weight:700;
+  }
+  .rcv-prob-item .rp-val.green{color:var(--green);}
+  .rcv-prob-item .rp-val.amber{color:var(--amber);}
+  .rcv-prob-item .rp-val.red{color:var(--red);}
+  .rcv-prob-item .rp-label{font-size:11px; color:var(--ink-dim); margin-top:3px;}
+  .rcv-prob-warn{
+    font-size:12px; color:var(--red); text-align:center; margin-bottom:8px; display:none;
+  }
+  .rcv-prob-warn.show{display:block;}
+
+  @media(max-width:600px){
+    .rcv-prob-grid{grid-template-columns:1fr;}
+    .rcv-client-item{flex-wrap:wrap;}
+    .rcv-client-item .rcv-camount{width:100%;}
+  }
+
+  .config-toggle{
+    display:flex; align-items:center; gap:8px; cursor:pointer;
+    padding:10px 14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); margin-bottom:10px; transition:all .2s;
+  }
+  .config-toggle:hover{border-color:var(--orange);}
+  .config-toggle .ct-icon{font-size:18px;}
+  .config-toggle .ct-label{
+    font-family:'Barlow Condensed',sans-serif; font-weight:700;
+    font-size:15px; color:var(--orange); flex:1;
+  }
+  .config-toggle .ct-arrow{color:var(--ink-dim); transition:transform .3s; font-size:13px;}
+  .config-toggle.open .ct-arrow{transform:rotate(180deg);}
+
+  .config-panel{
+    max-height:0; overflow:hidden; transition:max-height .4s ease, opacity .3s ease;
+    opacity:0; margin-bottom:10px;
+  }
+  .config-panel.open{max-height:600px; opacity:1;}
+  .config-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:10px;
+    padding:14px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius);
+  }
+  .config-field label{
+    display:block; font-size:12px; color:var(--ink-dim); margin-bottom:4px;
+    font-family:'IBM Plex Mono',monospace; letter-spacing:.04em;
+  }
+  .config-field input, .config-field select{
+    width:100%; background:var(--panel-2); border:1px solid var(--line);
+    border-radius:8px; color:var(--ink); font-family:'IBM Plex Mono',monospace;
+    font-size:14px; padding:8px 10px; outline:none; transition:border-color .2s;
+  }
+  .config-field input:focus, .config-field select:focus{border-color:var(--orange);}
+  .config-field .cf-hint{font-size:11px; color:var(--ink-dim); margin-top:2px;}
+
+  .sim-live-row{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    padding:14px 16px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); margin-bottom:12px;
+  }
+  .sim-live-item{flex:1; min-width:130px;}
+  .sim-live-item .sli-label{font-size:11px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:.06em;}
+  .sim-live-item .sli-value{
+    font-family:'IBM Plex Mono',monospace; font-size:18px; font-weight:700; color:var(--ink);
+  }
+  .sim-live-item .sli-value.warn{color:var(--amber);}
+  .sim-live-item .sli-value.danger{color:var(--red);}
+  .sim-live-item .sli-value.ok{color:var(--green);}
+
+  .sim-prod-row{
+    display:flex; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap;
+  }
+  .sim-prod-row .sp-label{font-size:14px; color:var(--ink-dim); flex:1;}
+  .sim-prod-row .sp-input{
+    background:var(--panel-2); border:2px solid var(--orange); border-radius:10px;
+    color:var(--ink); font-family:'IBM Plex Mono',monospace; font-size:20px;
+    font-weight:700; padding:10px 16px; width:180px; text-align:center;
+    outline:none; transition:border-color .2s;
+  }
+  .sim-prod-row .sp-input:focus{border-color:var(--teal);}
+  .sim-prod-row .sp-hint{font-size:12px; color:var(--ink-dim);}
+
+  .sim-buttons{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+
+  .sim-log{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px; max-height:220px; overflow-y:auto; margin-bottom:14px;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-dim);
+    line-height:1.7;
+  }
+  .sim-log .log-entry{border-bottom:1px solid rgba(255,255,255,.04); padding:4px 0;}
+  .sim-log .log-entry:last-child{border-bottom:none;}
+  .sim-log .log-trim{color:var(--orange); font-weight:600;}
+  .sim-log .log-ok{color:var(--green);}
+  .sim-log .log-fail{color:var(--red);}
+  .sim-log .log-warn{color:var(--amber);}
+
+  .sim-dashboard{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:10px;
+    margin-bottom:14px;
+  }
+  .dash-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px; text-align:center; transition:all .25s;
+  }
+  .dash-card:hover{border-color:var(--orange); transform:translateY(-2px);}
+  .dash-card .dc-icon{font-size:20px; margin-bottom:4px;}
+  .dash-card .dc-val{
+    font-family:'IBM Plex Mono',monospace; font-size:20px;
+    font-weight:700; color:var(--orange); font-variant-numeric:tabular-nums;
+  }
+  .dash-card .dc-val.green{color:var(--green);}
+  .dash-card .dc-val.red{color:var(--red);}
+  .dash-card .dc-val.amber{color:var(--amber);}
+  .dash-card .dc-label{font-size:11px; color:var(--ink-dim); margin-top:3px;}
+
+  .sim-charts{
+    display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;
+  }
+  .sim-chart-box{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px;
+  }
+  .sim-chart-box h5{
+    font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700;
+    color:var(--orange); margin:0 0 10px;
+  }
+  .sim-chart-bars{display:flex; align-items:flex-end; gap:3px; height:80px;}
+  .sim-chart-bar{
+    flex:1; border-radius:3px 3px 0 0; transition:height .5s cubic-bezier(.22,1,.36,1);
+    min-width:4px;
+  }
+  .sim-chart-bar.inv{background:var(--orange);}
+  .sim-chart-bar.profit{background:var(--green);}
+  .sim-chart-bar.loss{background:var(--red);}
+  .sim-chart-bar.cost{background:var(--purple);}
+
+  .sim-benchmark{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px; margin-bottom:14px;
+  }
+  .sim-benchmark h5{
+    font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700;
+    color:var(--amber); margin:0 0 10px;
+  }
+  .bench-row{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+  .bench-row .br-label{font-size:12px; color:var(--ink-dim); width:140px; text-align:right; flex-shrink:0;}
+  .bench-row .br-track{flex:1; height:18px; background:var(--panel-2); border-radius:4px; overflow:hidden; position:relative;}
+  .bench-row .br-fill{height:100%; border-radius:4px; transition:width .6s ease; display:flex; align-items:center; padding-left:6px;}
+  .bench-row .br-fill span{font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:600; color:var(--bg);}
+  .bench-row .br-marker{
+    position:absolute; top:-2px; bottom:-2px; width:3px; background:var(--ink);
+    border-radius:2px; z-index:2;
+  }
+
+  .sim-summary{
+    background:linear-gradient(135deg,rgba(19,58,94,.92),rgba(16,48,77,.92));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px; text-align:center; display:none;
+  }
+  .sim-summary h4{
+    font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:800;
+    color:var(--teal); margin-bottom:8px;
+  }
+  .sim-summary .sum-emoji{font-size:40px; margin-bottom:6px;}
+
+  @media(max-width:600px){
+    .config-grid{grid-template-columns:1fr;}
+    .sim-dashboard{grid-template-columns:repeat(2,1fr);}
+    .sim-charts{grid-template-columns:1fr;}
+    .sim-prod-row{flex-direction:column; align-items:stretch;}
+    .sim-prod-row .sp-input{width:100%;}
+    .preset-bar{flex-direction:column; align-items:stretch;}
+    .preset-bar select{min-width:auto;}
+  }
 </style>
 </head>
 <body>
@@ -677,15 +950,50 @@
   </div>
   <div class="glossary-panel" id="glossary-panel"></div>
 
-  <h2>Tendencia EBIT — Trimestres 1 al 8</h2>
+  <h2>Tendencia EBIT</h2>
   <div class="card">
     <div class="bars" id="ebit-bars"></div>
     <p class="body" style="font-size:13px; margin-top:4px;">T3 y T7 muestran EBIT negativo — la empresa perdió dinero incluso antes de intereses e impuestos.</p>
   </div>
 
+  <div class="mini-sim amber" style="margin-top:18px;">
+    <h4><span class="sim-icon">🧮</span> Calculadora de EBIT</h4>
+    <div class="sim-row">
+      <span class="sim-label">Ventas Netas:</span>
+      <input type="number" class="sim-input" id="sim-ebit-ventas" value="622160" oninput="calcEbitSim()">
+    </div>
+    <div class="sim-row">
+      <span class="sim-label">Costo Productos:</span>
+      <input type="number" class="sim-input" id="sim-ebit-cogs" value="420633" oninput="calcEbitSim()">
+    </div>
+    <div class="sim-row">
+      <span class="sim-label">Gastos Admin:</span>
+      <input type="number" class="sim-input" id="sim-ebit-admin" value="137500" oninput="calcEbitSim()">
+    </div>
+    <div class="sim-row">
+      <span class="sim-label">Gastos Almacén:</span>
+      <input type="number" class="sim-input" id="sim-ebit-almacen" value="45846" oninput="calcEbitSim()">
+    </div>
+    <div class="sim-result">
+      <span class="sr-label">EBIT resultante:</span>
+      <span class="sr-val" id="sim-ebit-result">$18,181</span>
+    </div>
+    <div class="sim-note">Ajusta los valores y haz clic en "Agregar al gráfico" para ver el resultado como una nueva barra.</div>
+    <div style="display:flex;gap:10px;margin-top:12px;">
+      <button class="btn teal" onclick="addEbitBar()">Agregar al gráfico</button>
+      <button class="btn ghost" onclick="clearCustomBars()">Limpiar agregados</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:18px;">Tus trimestres calculados</h2>
+  <div class="card">
+    <div class="bars" id="ebit-custom-bars"></div>
+    <p class="body" style="font-size:13px; margin-top:4px;" id="ebit-custom-empty">Usa la calculadora para agregar trimestres.</p>
+  </div>
+
   <div class="insight">
     <div class="i-icon">💡</div>
-    <div class="i-text"><strong>¿Por qué importa el EBIT?</strong> Permite comparar empresas sin que la deuda o impuestos distorsionen la foto. Dos negocios iguales con distinta deuda tendrán distinta Utilidad Neta, pero el <strong>mismo EBIT</strong>.</div>
+    <div class="i-text"><strong>¿Por qué importa el EBIT?</strong> Muestra qué tan bueno es el negocio por sí solo. Sirve para comparar dos empresas ignorando cuánto pagan de impuestos o si tienen préstamos. Si dos negocios venden y gastan lo mismo, tendrán el mismo EBIT, sin importar si uno está endeudado con el banco y el otro no.</div>
   </div>
 </div>
 
@@ -721,20 +1029,59 @@
     </div>
   </div>
 
-  <h2>Fórmula de rotación</h2>
+  <h2>Fórmula</h2>
   <div class="formula amber">Rotación normal = 1 obrero por cada 20 = 5%, por área, por trimestre</div>
-  <p class="body" style="margin-top:4px; font-size:14px;">Además existe un componente de azar:</p>
+  <p class="body" style="margin-top:4px; font-size:14px;">Además existe un componente de azar que se suma a esta tasa base.</p>
 
-  <div class="formula-visual" style="margin-top:12px;">
-    <div class="fv-item"><div class="fv-val">5%</div><div class="fv-lbl">Normal (1/20)</div></div>
-    <div class="fv-arrow">+</div>
-    <div class="fv-item"><div class="fv-val">7%</div><div class="fv-lbl">Perder 1 extra</div></div>
-    <div class="fv-arrow">+</div>
-    <div class="fv-item"><div class="fv-val">3%</div><div class="fv-lbl">Perder 2 extra</div></div>
+  <h2>📐 ¿Cómo se calcula?</h2>
+  <p class="body" style="margin-top:-4px; font-size:14px;">Existen dos formas de verlo: la <strong>fórmula clásica</strong> de Recursos Humanos (mide lo que ya pasó) y la forma en que <strong>Tenpomatic la simula</strong> (predice lo que va a pasar).</p>
+
+  <div class="card" style="margin-top:10px;">
+    <div class="box-label" style="margin-bottom:6px;">1️⃣ <strong>Fórmula de rotación</strong></div>
+    <div class="formula amber">Rotación (%) = (Empleados que se fueron ÷ Promedio de empleados) × 100</div>
+    <p class="body" style="margin-top:8px; font-size:13px;">El promedio de empleados se calcula como <strong>(Inicio + Final) ÷ 2</strong>. Esta fórmula se aplica <em>después</em> de que el periodo terminó — mide lo que ya ocurrió, en cualquier empresa y con cualquier tipo de empleado.</p>
+  </div>
+
+  <div class="card" style="margin-top:12px;">
+    <div class="box-label" style="margin-bottom:6px;">2️⃣ Cómo lo modela Tenpomatic</div>
+    <div class="formula amber">Obreros que se van = (Total de obreros ÷ 20) + componente de azar</div>
+    <p class="body" style="margin-top:8px; font-size:13px;">Tenpomatic <strong>invierte el orden</strong>: en vez de calcular la rotación después de que pasó, define la tasa <em>de antemano</em> (1 de cada 20) y la usa para <strong>simular y predecir</strong> cuántos obreros se irán, sumando además un riesgo de azar (7% / 3%) que la fórmula clásica no contempla.</p>
+  </div>
+
+  <div class="mini-sim amber" style="margin-top:16px;">
+    <h4><span class="sim-icon">🧮</span> Calculadora — Fórmula clásica de RRHH</h4>
+    <div class="sim-row">
+      <span class="sim-label">Empleados al inicio:</span>
+      <input type="number" class="sim-input" id="sim-rot-inicio" value="100" oninput="calcRotClasica()">
+    </div>
+    <div class="sim-row">
+      <span class="sim-label">Empleados al final:</span>
+      <input type="number" class="sim-input" id="sim-rot-final" value="95" oninput="calcRotClasica()">
+    </div>
+    <div class="sim-row">
+      <span class="sim-label">Empleados que se fueron:</span>
+      <input type="number" class="sim-input" id="sim-rot-salidas" value="8" oninput="calcRotClasica()">
+    </div>
+    <div class="sim-result">
+      <span class="sr-label">Promedio de empleados:</span>
+      <span class="sr-val" id="sim-rot-prom">97.5</span>
+    </div>
+    <div class="sim-result" style="margin-top:6px;">
+      <span class="sr-label">Rotación de personal:</span>
+      <span class="sr-val" id="sim-rot-pct">8.2%</span>
+    </div>
+    <div class="sim-note">💡 Prueba cambiar los valores — así se calcula la rotación en cualquier empresa real, con cualquier tipo de empleado.</div>
   </div>
 
   <h2>Probabilidades</h2>
   <div class="card">
+    <div class="formula-visual" style="margin:0 0 16px;">
+      <div class="fv-item"><div class="fv-val">5%</div><div class="fv-lbl">Normal (1/20)</div></div>
+      <div class="fv-arrow">+</div>
+      <div class="fv-item"><div class="fv-val">7%</div><div class="fv-lbl">Perder 1 extra</div></div>
+      <div class="fv-arrow">+</div>
+      <div class="fv-item"><div class="fv-val">3%</div><div class="fv-lbl">Perder 2 extra</div></div>
+    </div>
     <div class="pie-wrap">
       <div class="pie">
         <span class="pie-center">90%</span>
@@ -749,9 +1096,13 @@
 
   <h2>Simulación visual</h2>
   <div class="card">
-    <p class="body" style="margin-top:-6px; margin-bottom:8px; font-size:13px;">Con 55 obreros, la tasa normal de 1/20 equivale a 2,75 obreros en términos proporcionales. Sin embargo, el simulador trabaja con obreros enteros: aplica 2 retiros normales y puede sumar 1 o 2 retiros adicionales por azar.</p>
+    <p class="body" style="margin-top:-6px; margin-bottom:8px; font-size:13px;">Con 55 obreros, la tasa normal de 1/20 siempre quita 2. Además, cada vez que simulas un trimestre, la computadora "tira el dado" del azar (7% / 3%) — igual que lo hace Tenpomatic.</p>
     <div class="worker-grid" id="rot-grid-static"></div>
-    <div class="log" id="rot-static-log">55 obreros — 2 retiros normales en la simulación; pueden sumarse 1 o 2 por azar.</div>
+    <div class="log" id="rot-static-log">55 obreros listos. Presiona "Simular trimestre" para ver cuántos se van.</div>
+    <div class="sim-row" style="margin-top:12px; justify-content:center;">
+      <button class="btn teal" onclick="simulateRotVisual()" id="rot-sim-btn">🎲 Simular trimestre</button>
+      <button class="btn ghost" onclick="resetRotVisual()">🔄 Reiniciar</button>
+    </div>
   </div>
 
   <div class="insight">
@@ -1068,7 +1419,7 @@ function switchTab(tab){
   lastTab = tab;
   // Init tab content
   if(tab === 'ebit') animateCounters();
-  if(tab === 'rotacion'){ animateCounters(); renderStaticWorkers(); }
+  if(tab === 'rotacion'){ animateCounters(); renderStaticWorkers(); calcRotClasica(); }
   if(tab === 'inventarios'){ animateCounters(); animateInvBars(); }
   if(tab === 'cxc'){ animateCounters(); calcCxcDSO(); }
   if(tab === 'jugar'){ updateMenuStars(); renderLeaderboard(); }
@@ -1124,6 +1475,68 @@ ebitData.forEach((v,i) => {
   col.appendChild(lbl);
   barsEl.appendChild(col);
 });
+
+// ========== EBIT CALCULATOR ==========
+let customBarValues = [];
+
+function calcEbitSim(){
+  const v = parseFloat(document.getElementById('sim-ebit-ventas').value)||0;
+  const c = parseFloat(document.getElementById('sim-ebit-cogs').value)||0;
+  const a = parseFloat(document.getElementById('sim-ebit-admin').value)||0;
+  const al = parseFloat(document.getElementById('sim-ebit-almacen').value)||0;
+  const ebit = v - c - a - al;
+  const el = document.getElementById('sim-ebit-result');
+  el.textContent = (ebit<0?'-':'') + '$' + Math.abs(Math.round(ebit)).toLocaleString('en-US');
+  el.className = 'sr-val' + (ebit<0?' neg':'');
+}
+
+function renderCustomChart(){
+  const el = document.getElementById('ebit-custom-bars');
+  const msg = document.getElementById('ebit-custom-empty');
+  if(!el) return;
+  el.innerHTML = '';
+  if(!customBarValues.length){ if(msg) msg.style.display='block'; return; }
+  if(msg) msg.style.display='none';
+  const maxAbs = Math.max(...customBarValues.map(Math.abs));
+  customBarValues.forEach((v,i) => {
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'height:100px;display:flex;align-items:'+(v<0?'flex-start':'flex-end')+';width:100%;';
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (v<0?' neg':'');
+    bar.style.height = '0px';
+    setTimeout(()=>{ bar.style.height = Math.max(6,Math.abs(v)/maxAbs*90)+'px'; }, 200+i*80);
+    wrapper.appendChild(bar);
+    const val = document.createElement('div');
+    val.className = 'bar-val';
+    val.textContent = (v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US');
+    const lbl = document.createElement('div');
+    lbl.className = 'bar-lbl';
+    lbl.textContent = 'T'+(i+1);
+    col.appendChild(val);
+    col.appendChild(wrapper);
+    col.appendChild(lbl);
+    el.appendChild(col);
+  });
+}
+
+function addEbitBar(){
+  playSound('click');
+  const v = parseFloat(document.getElementById('sim-ebit-ventas').value)||0;
+  const c = parseFloat(document.getElementById('sim-ebit-cogs').value)||0;
+  const a = parseFloat(document.getElementById('sim-ebit-admin').value)||0;
+  const al = parseFloat(document.getElementById('sim-ebit-almacen').value)||0;
+  const ebit = v - c - a - al;
+  customBarValues.push(Math.round(ebit));
+  renderCustomChart();
+}
+
+function clearCustomBars(){
+  playSound('click');
+  customBarValues = [];
+  renderCustomChart();
+}
 
 // ========== GLOSSARY ==========
 let activeGlossary = null;
@@ -1208,15 +1621,61 @@ function hideGlossary(){
 }
 
 // ========== ROTATION STATIC GRID ==========
+let rotVisualBusy = false;
+
 function renderStaticWorkers(){
   const grid = document.getElementById('rot-grid-static');
-  if(grid.children.length > 0) return;
+  if(!grid) return;
+  grid.innerHTML = '';
   for(let i = 0; i < 55; i++){
     const w = document.createElement('div');
     w.className = 'worker';
-    if(i >= 53) w.style.opacity = '0.4';
     grid.appendChild(w);
   }
+}
+
+function simulateRotVisual(){
+  if(rotVisualBusy) return;
+  rotVisualBusy = true;
+  playSound('click');
+
+  const total = 55;
+  const normalLoss = Math.floor(total / 20); // = 2, tasa fija 1 de cada 20
+  let extra = 0;
+  let motivo = 'sin pérdida extra';
+  const roll = Math.random() * 100;
+  if(roll < 3){ extra = 2; motivo = 'mala suerte alta (3%)'; }
+  else if(roll < 10){ extra = 1; motivo = 'mala suerte leve (7%)'; }
+  const totalLost = normalLoss + extra;
+  const remaining = total - totalLost;
+
+  const grid = document.getElementById('rot-grid-static');
+  const workers = grid.querySelectorAll('.worker:not(.gone)');
+  let delay = 0;
+  for(let i = workers.length - 1; i >= remaining; i--){
+    ((idx, d) => {
+      setTimeout(() => {
+        workers[idx].classList.add('gone');
+        playSound('click');
+      }, d);
+    })(i, delay);
+    delay += 150;
+  }
+
+  setTimeout(() => {
+    const log = document.getElementById('rot-static-log');
+    if(log) log.innerHTML =
+      'Trimestre simulado — <b>-' + normalLoss + '</b> por tasa normal + <b>-' + extra +
+      '</b> por azar (' + motivo + ') · Quedan <b>' + remaining + ' de 55 obreros</b>';
+    rotVisualBusy = false;
+  }, delay + 200);
+}
+
+function resetRotVisual(){
+  if(rotVisualBusy) return;
+  renderStaticWorkers();
+  const log = document.getElementById('rot-static-log');
+  if(log) log.textContent = '55 obreros listos. Presiona "Simular trimestre" para ver cuántos se van.';
 }
 
 // ========== AUDIO ==========
@@ -1295,26 +1754,47 @@ const gameHTML = {
     <span class="round-label">Módulo 2 — Gestiona tu Cuadrilla</span>
     <span class="stars" id="g-rot-stars">☆</span>
   </div>
-  <h2>Mantén al menos 45 obreros</h2>
-  <p class="body">Empiezas con 55. Decide cuántos contratar. El juego aplica una rotación normal de 1/20 (5%) y un componente aleatorio. Si quedan menos de 45, la producción colapsa.</p>
-  <div class="formula amber">Rotación normal = 1 obrero por cada 20 = 5%, por área, por trimestre</div>
+  <h2>Calcula la rotación de personal</h2>
+  <p class="body">Usa la fórmula clásica de RRHH para calcular el % de rotación en cada trimestre. Acumula 3 o más aciertos para ganar la estrella.</p>
+  <div class="formula amber">Rotación (%) = (Salidas ÷ ((Inicio + Final) ÷ 2)) × 100</div>
   <div class="card">
-    <h3>Trimestre 9 — Decide cuántos contratar</h3>
-    <div class="target-bar"><span class="tlabel">Obreros actuales:</span><span class="tval" id="g-rot-current">55</span></div>
-    <div class="target-bar"><span class="tlabel">Meta:</span><span class="tval ok">≥ 45 al final</span></div>
-    <div class="target-bar"><span class="tlabel">Costo por obrero:</span><span class="tval">$5,000</span></div>
-    <div class="hire-selector">
-      <span class="hlabel">¿Cuántos contratas?</span>
-      <button class="hire-btn" onclick="changeHire(-1)">−</button>
-      <span class="hval" id="g-hire-count">0</span>
-      <button class="hire-btn" onclick="changeHire(1)">+</button>
+    <div class="target-bar"><span class="tlabel">Trimestre:</span><span class="tval" id="g-rot-round">1 de 4</span></div>
+    <div class="target-bar"><span class="tlabel">Aciertos:</span><span class="tval ok" id="g-rot-score">0 de 4</span></div>
+    <div class="target-bar"><span class="tlabel">Empleados al inicio:</span><span class="tval" id="g-rot-inicio">—</span></div>
+    <div class="target-bar"><span class="tlabel">Empleados al final:</span><span class="tval" id="g-rot-final">—</span></div>
+    <div class="target-bar"><span class="tlabel">Empleados que se fueron:</span><span class="tval" id="g-rot-salidas">—</span></div>
+    <div class="mini-sim amber" style="margin-top:14px;margin-bottom:0;">
+      <h4><span class="sim-icon">🧮</span> Calculadora — Fórmula clásica</h4>
+      <div class="sim-row">
+        <span class="sim-label">Empleados inicio:</span>
+        <input type="number" class="sim-input" id="g-rot-calc-inicio" oninput="calcRotGame()">
+      </div>
+      <div class="sim-row">
+        <span class="sim-label">Empleados final:</span>
+        <input type="number" class="sim-input" id="g-rot-calc-final" oninput="calcRotGame()">
+      </div>
+      <div class="sim-row">
+        <span class="sim-label">Empleados que se fueron:</span>
+        <input type="number" class="sim-input" id="g-rot-calc-salidas" oninput="calcRotGame()">
+      </div>
+      <div class="sim-result">
+        <span class="sr-label">Promedio:</span>
+        <span class="sr-val" id="g-rot-calc-prom">—</span>
+      </div>
+      <div class="sim-result" style="margin-top:6px;">
+        <span class="sr-label">Rotación:</span>
+        <span class="sr-val" id="g-rot-calc-rot">—</span>
+      </div>
+      <button class="btn ghost" style="margin-top:10px;font-size:12px;" onclick="useRotCalcAnswer()">Usar esta respuesta →</button>
     </div>
-    <div class="target-bar"><span class="tlabel">Costo total:</span><span class="tval" id="g-hire-cost">$0</span></div>
-    <div class="worker-grid" id="g-worker-grid"></div>
-    <div class="log" id="g-rot-log">55 obreros disponibles.</div>
+    <div class="field" style="margin-top:14px;">
+      <label>Tu respuesta — % de rotación: <span class="val" id="g-rot-ans-val">0%</span></label>
+      <input type="range" id="g-rot-answer" min="0" max="50" step="0.1" value="0" oninput="updateRotAnswer()">
+    </div>
+    <div class="log" id="g-rot-log">Ingresa tu respuesta y haz clic en "Verificar".</div>
     <div style="display:flex;gap:10px;margin-top:14px;">
-      <button class="btn teal" onclick="simulateHireGame()">Simular trimestre ▶</button>
-      <button class="btn ghost" onclick="initRotGame()">Reiniciar</button>
+      <button class="btn teal" id="g-rot-check-btn" onclick="checkRotAnswer()">Verificar ✓</button>
+      <button class="btn ghost" id="g-rot-next-btn" onclick="nextRotRound()" style="display:none;">Siguiente trimestre →</button>
     </div>
   </div>
 </div>`,
@@ -1336,64 +1816,286 @@ const gameHTML = {
 </div>`,
   inventory: `
 <div class="game-screen">
-  <div class="game-header">
+  <div class="sim-top-bar">
     <span class="back" onclick="hideGame()">← Volver</span>
-    <span class="round-label">Módulo 3 — El Desafío del Almacén</span>
-    <span class="stars" id="g-inv-stars">☆</span>
+    <span class="sim-title">📦 Simulador de Inventario</span>
   </div>
-  <h2>Industrias Tempo — Gestión de Inventario</h2>
-  <p class="body">Eres el gerente de almacén. Cada trimestre decides cuánto producir. Si tienes de más, pagas storage. Si de menos, pierdes ventas. Sobrevive 4 trimestres.</p>
-  <div class="formula amber">Costo de almacenamiento = 20% del inventario sobrante por trimestre</div>
-  <div class="card">
-    <h3>Reglas del juego</h3>
-    <div class="target-bar"><span class="tlabel">Inventario inicial:</span><span class="tval">$200,000</span></div>
-    <div class="target-bar"><span class="tlabel">Costo storage:</span><span class="tval">20% del sobrante</span></div>
-    <div class="target-bar"><span class="tlabel">Pérdida por faltante:</span><span class="tval">30% de ventas perdidas</span></div>
-    <div class="target-bar"><span class="tlabel">Trimestre:</span><span class="tval" id="g-inv-trim">1 de 4</span></div>
-    <div class="target-bar"><span class="tlabel">Dinero acumulado:</span><span class="tval ok" id="g-inv-money">$0</span></div>
+
+  <div class="preset-bar">
+    <select id="inv-preset-select" onchange="loadInvPreset()">
+      <option value="">— Cargar preset —</option>
+      <option value="__manufactura">🏭 Manufactura típica</option>
+      <option value="__retail">🛒 Retail conservador</option>
+      <option value="__construccion">🏗️ Construcción pesada</option>
+      <option value="__tenpomatic">📦 Escenario Tenpomatic original</option>
+    </select>
+    <button class="preset-btn save" onclick="saveInvPreset()">💾 Guardar preset</button>
   </div>
-  <div class="card">
-    <h3 id="g-inv-title">Trimestre 1 — Producción</h3>
-    <p class="body" style="margin-top:-6px; margin-bottom:8px; font-size:13px;" id="g-inv-desc">Demanda del mercado: <strong id="g-inv-demand">$180,000</strong></p>
-    <div class="hire-selector">
-      <span class="hlabel">¿Cuánto produces?</span>
-      <button class="hire-btn" onclick="changeInvProd(-20000)">−</button>
-      <span class="hval" id="g-inv-prod">$200,000</span>
-      <button class="hire-btn" onclick="changeInvProd(20000)">+</button>
+  <div class="preset-list" id="inv-preset-list"></div>
+
+  <div class="config-toggle open" onclick="toggleInvConfig()">
+    <span class="ct-icon">⚙️</span>
+    <span class="ct-label">Configuración del simulador</span>
+    <span class="ct-arrow">▼</span>
+  </div>
+  <div class="config-panel open" id="inv-config-panel">
+    <div class="config-grid">
+      <div class="config-field">
+        <label>Inventario inicial ($)</label>
+        <input type="number" id="cfg-inv-init" value="200000" onchange="updateInvLive()">
+      </div>
+      <div class="config-field">
+        <label>Costo producción unitario ($)</label>
+        <input type="number" id="cfg-inv-unit-cost" value="100" onchange="updateInvLive()">
+      </div>
+      <div class="config-field">
+        <label>Precio venta (% sobre costo)</label>
+        <input type="number" id="cfg-inv-markup" value="130" min="50" max="500" onchange="updateInvLive()">
+        <div class="cf-hint">130 = vende a 1.3x el costo</div>
+      </div>
+      <div class="config-field">
+        <label>% Costo almacenamiento</label>
+        <input type="number" id="cfg-inv-storage" value="20" min="0" max="100" onchange="updateInvLive()">
+        <div class="cf-hint">% del inventario sobrante por trimestre</div>
+      </div>
+      <div class="config-field">
+        <label>% Pérdida por faltante</label>
+        <input type="number" id="cfg-inv-shortage" value="30" min="0" max="100" onchange="updateInvLive()">
+        <div class="cf-hint">% del valor de ventas perdidas</div>
+      </div>
+      <div class="config-field">
+        <label>Demanda base del mercado ($)</label>
+        <input type="number" id="cfg-inv-demand" value="180000" onchange="updateInvLive()">
+      </div>
+      <div class="config-field">
+        <label>Variación demanda (±%)</label>
+        <input type="number" id="cfg-inv-demand-var" value="20" min="0" max="100" onchange="updateInvLive()">
+        <div class="cf-hint">Demanda aleatoria entre base±%</div>
+      </div>
+      <div class="config-field">
+        <label>Step producción ($)</label>
+        <select id="cfg-inv-step" onchange="updateInvLive()">
+          <option value="10000">$10,000</option>
+          <option value="20000" selected>$20,000</option>
+          <option value="50000">$50,000</option>
+          <option value="100000">$100,000</option>
+        </select>
+      </div>
     </div>
-    <div class="target-bar"><span class="tlabel">Inventario actual:</span><span class="tval" id="g-inv-current">$200,000</span></div>
-    <div class="log" id="g-inv-log">Demanda aleatoria del mercado este trimestre.</div>
-    <div style="display:flex;gap:10px;margin-top:14px;">
-      <button class="btn teal" onclick="submitInvProd()">Producir ✓</button>
+  </div>
+
+  <div class="sim-live-row">
+    <div class="sim-live-item">
+      <div class="sli-label">Trimestre</div>
+      <div class="sli-value" id="g-inv-trim">0</div>
+    </div>
+    <div class="sim-live-item">
+      <div class="sli-label">Inventario actual</div>
+      <div class="sli-value" id="g-inv-current">$200,000</div>
+    </div>
+    <div class="sim-live-item">
+      <div class="sli-label">Demanda trimestre</div>
+      <div class="sli-value warn" id="g-inv-demand">—</div>
+    </div>
+    <div class="sim-live-item">
+      <div class="sli-label">Dinero acumulado</div>
+      <div class="sli-value ok" id="g-inv-money">$0</div>
     </div>
   </div>
+
+  <div class="card">
+    <h3>Producir este trimestre</h3>
+    <div class="sim-prod-row">
+      <span class="sp-label">¿Cuánto produces? →</span>
+      <input type="number" class="sp-input" id="g-inv-prod-input" value="200000" min="0" step="1000" oninput="updateInvProdHint()">
+      <span class="sp-hint" id="g-inv-prod-hint">= 0 unidades</span>
+    </div>
+    <div class="sim-buttons">
+      <button class="btn teal" onclick="submitInvProd()">📦 Producir trimestre</button>
+      <button class="btn ghost" onclick="stopInvSim()">⏹ Detener</button>
+      <button class="btn ghost" onclick="resetInvSim()">🔄 Reiniciar</button>
+    </div>
+    <div class="sim-log" id="g-inv-log">
+      <div class="log-entry"><span class="log-ok">Simulador listo.</span> Configura los parámetros y produce tu primer trimestre.</div>
+    </div>
+  </div>
+
+  <div class="sim-dashboard" id="inv-dashboard" style="display:none;">
+    <div class="dash-card"><div class="dc-icon">💰</div><div class="dc-val" id="dash-net">—</div><div class="dc-label">Ganancia neta</div></div>
+    <div class="dash-card"><div class="dc-icon">📈</div><div class="dc-val" id="dash-roi">—</div><div class="dc-label">ROI</div></div>
+    <div class="dash-card"><div class="dc-icon">🔄</div><div class="dc-val" id="dash-rot">—</div><div class="dc-label">Rotación prom.</div></div>
+    <div class="dash-card"><div class="dc-icon">📅</div><div class="dc-val" id="dash-days">—</div><div class="dc-label">Días inventario</div></div>
+    <div class="dash-card"><div class="dc-icon">📊</div><div class="dc-val" id="dash-ebit">—</div><div class="dc-label">EBIT estimado</div></div>
+    <div class="dash-card"><div class="dc-icon">🎯</div><div class="dc-val" id="dash-service">—</div><div class="dc-label">Tasa servicio</div></div>
+    <div class="dash-card"><div class="dc-icon">📦</div><div class="dc-val" id="dash-storage-cost">—</div><div class="dc-label">Costo storage total</div></div>
+    <div class="dash-card"><div class="dc-icon">⚠️</div><div class="dc-val" id="dash-shortage-cost">—</div><div class="dc-label">Pérdida faltante</div></div>
+  </div>
+
+  <div class="sim-charts" id="inv-charts" style="display:none;">
+    <div class="sim-chart-box">
+      <h5>📦 Inventario por trimestre</h5>
+      <div class="sim-chart-bars" id="chart-inv"></div>
+    </div>
+    <div class="sim-chart-box">
+      <h5>💰 Ganancia acumulada</h5>
+      <div class="sim-chart-bars" id="chart-profit"></div>
+    </div>
+  </div>
+
+  <div class="sim-benchmark" id="inv-benchmark" style="display:none;">
+    <h5>🏭 Benchmarks del sector</h5>
+    <div class="bench-row">
+      <span class="br-label">Tu rotación</span>
+      <div class="br-track"><div class="br-fill" id="bench-your-rot" style="width:0%;background:var(--orange);"><span>—</span></div></div>
+    </div>
+    <div class="bench-row">
+      <span class="br-label">Manufactura (4x-7x)</span>
+      <div class="br-track">
+        <div class="br-fill" style="width:65%;background:var(--green);opacity:.4;"><span>4x-7x</span></div>
+        <div class="br-marker" style="left:42%;"></div>
+        <div class="br-marker" style="left:73%;"></div>
+      </div>
+    </div>
+    <div class="bench-row">
+      <span class="br-label">Retail (6x-15x)</span>
+      <div class="br-track">
+        <div class="br-fill" style="width:90%;background:var(--green);opacity:.4;"><span>6x-15x</span></div>
+        <div class="br-marker" style="left:52%;"></div>
+        <div class="br-marker" style="left:95%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sim-summary" id="inv-summary"></div>
 </div>`,
   receivable: `
 <div class="game-screen">
-  <div class="game-header">
+  <div class="sim-top-bar">
     <span class="back" onclick="hideGame()">← Volver</span>
-    <span class="round-label">Módulo 4 — El Cobrador Experto</span>
-    <span class="stars" id="g-rcv-stars">☆</span>
+    <span class="sim-title">💳 Simulador de Cobranzas</span>
   </div>
-  <h2>Grupo Finanzas Plus — Gestión de Cobranzas</h2>
-  <p class="body">Eres el gerente de cobranzas. Tienes facturas pendientes. Puedes ofrecer descuento por pronto pago (10%) o esperar. Si esperas, hay riesgo de incobrable. Cobra el máximo en 4 trimestres.</p>
-  <div class="formula amber">Sin descuento: 70% paga · 20% paga tarde · 10% nunca paga</div>
-  <div class="card">
-    <h3>Reglas del juego</h3>
-    <div class="target-bar"><span class="tlabel">Cartera inicial:</span><span class="tval">$100,000</span></div>
-    <div class="target-bar"><span class="tlabel">Meta:</span><span class="tval ok">Cobrar > $80,000</span></div>
-    <div class="target-bar"><span class="tlabel">Descuento pronto pago:</span><span class="tval">10%</span></div>
-    <div class="target-bar"><span class="tlabel">Trimestre:</span><span class="tval" id="g-rcv-trim">1 de 4</span></div>
-    <div class="target-bar"><span class="tlabel">Efectivo cobrado:</span><span class="tval ok" id="g-rcv-money">$0</span></div>
+
+  <div class="preset-bar">
+    <select id="rcv-preset-select" onchange="loadRcvPreset()">
+      <option value="">— Cargar preset —</option>
+      <option value="__conservative">💼 Conservador</option>
+      <option value="__aggressive">⚡ Agresivo</option>
+      <option value="__manufacturing">🏭 Manufactura</option>
+      <option value="__tenpomatic">💳 Tenpomatic original</option>
+    </select>
+    <button class="preset-btn save" onclick="saveRcvPreset()">💾 Guardar preset</button>
   </div>
-  <div class="card">
-    <h3 id="g-rcv-title">Trimestre 1 — Facturas pendientes</h3>
-    <div id="g-rcv-invoices"></div>
-    <div class="log" id="g-rcv-log">Selecciona a qué clientes ofreces descuento.</div>
-    <div style="display:flex;gap:10px;margin-top:14px;">
-      <button class="btn teal" onclick="submitRcvDecisions()">Cobrar ✓</button>
+  <div class="preset-list" id="rcv-preset-list"></div>
+
+  <div class="config-toggle" onclick="toggleRcvConfig()">
+    <span class="ct-icon">⚙️</span>
+    <span class="ct-label">Configuración del simulador</span>
+    <span class="ct-arrow">▼</span>
+  </div>
+  <div class="config-panel" id="rcv-config-panel">
+    <div class="config-grid">
+      <div class="config-field">
+        <label>% Descuento pronto pago</label>
+        <input type="number" id="cfg-rcv-discount" value="10" min="0" max="50" onchange="updateRcvLive()">
+      </div>
+      <div class="config-field">
+        <label>Prob. paga completo (sin desc.)</label>
+        <input type="number" id="cfg-rcv-pay" value="70" min="0" max="100" onchange="updateRcvLive()">
+      </div>
+      <div class="config-field">
+        <label>Prob. paga tarde (sin desc.)</label>
+        <input type="number" id="cfg-rcv-late" value="20" min="0" max="100" onchange="updateRcvLive()">
+      </div>
+      <div class="config-field">
+        <label>Prob. nunca paga (sin desc.)</label>
+        <input type="number" id="cfg-rcv-nopay" value="10" min="0" max="100" onchange="updateRcvLive()">
+      </div>
+      <div class="config-field">
+        <label>Multiplier pago tarde (%)</label>
+        <input type="number" id="cfg-rcv-latemult" value="70" min="0" max="100" onchange="updateRcvLive()">
+        <div class="cf-hint">% del monto que paga el cliente moroso</div>
+      </div>
+      <div class="config-field">
+        <label>Meta de cobro ($)</label>
+        <input type="number" id="cfg-rcv-goal" value="80000" onchange="updateRcvLive()">
+      </div>
+      <div class="config-field">
+        <label>Trimestres</label>
+        <input type="number" id="cfg-rcv-trims" value="4" min="1" max="52" onchange="updateRcvLive()">
+      </div>
+    </div>
+    <div class="rcv-prob-warn" id="rcv-prob-warn">⚠️ Las probabilidades no suman 100%.</div>
+    <div class="rcv-prob-grid" style="margin-top:10px;">
+      <div class="rcv-prob-item"><div class="rp-val green" id="rcv-p-pay">70%</div><div class="rp-label">Paga completo</div></div>
+      <div class="rcv-prob-item"><div class="rp-val amber" id="rcv-p-late">20%</div><div class="rp-label">Paga tarde</div></div>
+      <div class="rcv-prob-item"><div class="rp-val red" id="rcv-p-nopay">10%</div><div class="rp-label">No paga</div></div>
     </div>
   </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <h3 style="color:var(--purple);">📋 Clientes de la cartera</h3>
+    <div class="rcv-client-list" id="rcv-client-list"></div>
+    <button class="rcv-add-btn" onclick="addRcvClient()">+ Agregar cliente</button>
+    <div style="margin-top:8px; font-size:12px; color:var(--ink-dim);">
+      Total cartera: <strong id="rcv-total-cartera" style="color:var(--purple);">$0</strong>
+    </div>
+  </div>
+
+  <div class="sim-live-row">
+    <div class="sim-live-item">
+      <div class="sli-label">Trimestre</div>
+      <div class="sli-value" id="g-rcv-trim">0</div>
+    </div>
+    <div class="sim-live-item">
+      <div class="sli-label">Cobrado acumulado</div>
+      <div class="sli-value ok" id="g-rcv-money">$0</div>
+    </div>
+    <div class="sim-live-item">
+      <div class="sli-label">% Efectividad</div>
+      <div class="sli-value" id="g-rcv-eff">—</div>
+    </div>
+    <div class="sim-live-item">
+      <div class="sli-label">Pendiente</div>
+      <div class="sli-value warn" id="g-rcv-pending">—</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 id="rcv-round-title">Facturas — Selecciona descuentos</h3>
+    <div id="g-rcv-invoices"></div>
+    <div class="sim-log" id="g-rcv-log">
+      <div class="log-entry"><span class="log-ok">Simulador listo.</span> Agrega clientes y configura las reglas de cobranza.</div>
+    </div>
+    <div class="sim-buttons">
+      <button class="btn teal" onclick="submitRcvDecisions()">💳 Cobrar trimestre</button>
+      <button class="btn ghost" onclick="stopRcvSim()">⏹ Detener</button>
+      <button class="btn ghost" onclick="resetRcvSim()">🔄 Reiniciar</button>
+    </div>
+  </div>
+
+  <div class="sim-dashboard" id="rcv-dashboard" style="display:none;">
+    <div class="dash-card"><div class="dc-icon">💳</div><div class="dc-val" id="rcv-dash-total">—</div><div class="dc-label">Total cartera</div></div>
+    <div class="dash-card"><div class="dc-icon">💰</div><div class="dc-val green" id="rcv-dash-collected">—</div><div class="dc-label">Total cobrado</div></div>
+    <div class="dash-card"><div class="dc-icon">⏳</div><div class="dc-val amber" id="rcv-dash-pending">—</div><div class="dc-label">Pendiente</div></div>
+    <div class="dash-card"><div class="dc-icon">🚫</div><div class="dc-val red" id="rcv-dash-bad">—</div><div class="dc-label">Incobrable</div></div>
+    <div class="dash-card"><div class="dc-icon">🎯</div><div class="dc-val" id="rcv-dash-eff">—</div><div class="dc-label">% Efectividad</div></div>
+    <div class="dash-card"><div class="dc-icon">📅</div><div class="dc-val" id="rcv-dso">—</div><div class="dc-label">DSO promedio</div></div>
+    <div class="dash-card"><div class="dc-icon">📊</div><div class="dc-val" id="rcv-dash-roi">—</div><div class="dc-label">ROI cobranza</div></div>
+    <div class="dash-card"><div class="dc-icon">💸</div><div class="dc-val red" id="rcv-dash-disc">—</div><div class="dc-label">Costo descuentos</div></div>
+  </div>
+
+  <div class="sim-charts" id="rcv-charts" style="display:none;">
+    <div class="sim-chart-box">
+      <h5>💰 Cobro por trimestre</h5>
+      <div class="sim-chart-bars" id="rcv-chart-collected"></div>
+    </div>
+    <div class="sim-chart-box">
+      <h5>📊 Composición cartera</h5>
+      <div class="sim-chart-bars" id="rcv-chart-comp"></div>
+    </div>
+  </div>
+
+  <div class="sim-summary" id="rcv-summary"></div>
 </div>`
 };
 
@@ -1415,10 +2117,10 @@ function startModule(mod){
   gc.innerHTML = gameHTML[mod];
   gc.style.display = 'block';
   if(mod === 'ebit') initEbitGame();
-  else if(mod === 'rotation') initRotGame();
+  else if(mod === 'rotation') initRotClasicaGame();
   else if(mod === 'quiz') initQuizGame();
-  else if(mod === 'inventory') initInvGame();
-  else if(mod === 'receivable') initRcvGame();
+  else if(mod === 'inventory'){ initInvSim(); refreshInvPresetList(); }
+  else if(mod === 'receivable'){ initRcvSim(); refreshRcvPresetList(); }
   window.scrollTo(0,0);
 }
 
@@ -1484,9 +2186,10 @@ function updateMenuStars(){
   document.getElementById('star-inventory').textContent = scores.inventory ? '⭐' : '☆';
   document.getElementById('star-receivable').textContent = scores.receivable ? '⭐' : '☆';
   document.getElementById('star-quiz').textContent = scores.quiz ? '⭐' : '☆';
-  document.querySelector('.menu-card:nth-child(1)').classList.toggle('completed',!!scores.ebit);
-  document.querySelector('.menu-card:nth-child(2)').classList.toggle('completed',!!scores.rotation);
-  document.querySelector('.menu-card:nth-child(3)').classList.toggle('completed',!!scores.quiz);
+  document.querySelectorAll('.menu-card').forEach((card, i) => {
+    const mods = ['ebit','rotation','inventory','receivable','quiz'];
+    card.classList.toggle('completed', !!scores[mods[i]]);
+  });
 }
 
 // ========== EBIT GAME ==========
@@ -1548,81 +2251,111 @@ function resetEbitGame(){
   updateEbitGameDisplay();
 }
 
-// ========== ROTATION GAME ==========
-let gRotWorkers=55, gRotHire=0, gRotDone=false;
+// ========== ROTATION GAME — FÓRMULA CLÁSICA ==========
+const rotClasicaRounds = [
+  { inicio: 100, final: 90, salidas: 10 },
+  { inicio: 80, final: 75, salidas: 8 },
+  { inicio: 120, final: 112, salidas: 15 },
+  { inicio: 95, final: 100, salidas: 5 }
+];
+let gRotRound = 0;
+let gRotCorrect = 0;
 
-function initRotGame(){
-  gRotWorkers=55; gRotHire=0; gRotDone=false;
-  renderRotGameGrid();
-  const l=document.getElementById('g-rot-log'); if(l) l.textContent='55 obreros disponibles.';
-  const s=document.getElementById('g-rot-stars'); if(s) s.textContent='☆';
-  updateHireGameDisplay();
+function initRotClasicaGame(){
+  gRotRound = 0;
+  gRotCorrect = 0;
+  const s = document.getElementById('g-rot-stars'); if(s) s.textContent = '☆';
+  loadRotRound();
 }
 
-function renderRotGameGrid(){
-  const g=document.getElementById('g-worker-grid'); if(!g)return;
-  g.innerHTML='';
-  const total=Math.max(55,gRotWorkers+gRotHire);
-  for(let i=0;i<total;i++){
-    const w=document.createElement('div');
-    if(i<gRotWorkers) w.className='worker';
-    else if(i<gRotWorkers+gRotHire){w.className='worker';w.style.background='var(--amber)';w.textContent='+';}
-    else w.className='worker gone';
-    g.appendChild(w);
+function loadRotRound(){
+  const r = rotClasicaRounds[gRotRound];
+  document.getElementById('g-rot-round').textContent = (gRotRound+1)+' de 4';
+  document.getElementById('g-rot-score').textContent = gRotCorrect+' de 4';
+  document.getElementById('g-rot-inicio').textContent = r.inicio;
+  document.getElementById('g-rot-final').textContent = r.final;
+  document.getElementById('g-rot-salidas').textContent = r.salidas;
+  document.getElementById('g-rot-calc-inicio').value = 0;
+  document.getElementById('g-rot-calc-final').value = 0;
+  document.getElementById('g-rot-calc-salidas').value = 0;
+  document.getElementById('g-rot-calc-prom').textContent = '—';
+  document.getElementById('g-rot-calc-rot').textContent = '—%';
+  document.getElementById('g-rot-answer').value = 0;
+  document.getElementById('g-rot-ans-val').textContent = '0%';
+  document.getElementById('g-rot-log').textContent = 'Ingresa tu respuesta y haz clic en "Verificar".';
+  document.getElementById('g-rot-check-btn').style.display = 'inline-block';
+  document.getElementById('g-rot-next-btn').style.display = 'none';
+}
+
+function updateRotAnswer(){
+  const val = parseFloat(document.getElementById('g-rot-answer').value);
+  document.getElementById('g-rot-ans-val').textContent = val.toFixed(1)+'%';
+}
+
+function checkRotAnswer(){
+  const r = rotClasicaRounds[gRotRound];
+  const avg = (r.inicio + r.final) / 2;
+  const correct = (r.salidas / avg) * 100;
+  const user = parseFloat(document.getElementById('g-rot-answer').value);
+  const diff = Math.abs(user - correct);
+  const log = document.getElementById('g-rot-log');
+  const btn = document.getElementById('g-rot-check-btn');
+  const next = document.getElementById('g-rot-next-btn');
+  btn.style.display = 'none';
+  next.style.display = 'inline-block';
+
+  if(diff <= 0.5){
+    gRotCorrect++;
+    playSound('success');
+    log.innerHTML = '✅ <b>¡Correcto!</b> Promedio = ('+r.inicio+' + '+r.final+') ÷ 2 = <b>'+avg+'</b> · Rotación = ('+r.salidas+' ÷ '+avg+') × 100 = <b>'+correct.toFixed(1)+'%</b>';
+  } else {
+    playSound('fail');
+    log.innerHTML = '❌ <b>Incorrecto.</b> Tu respuesta: '+user.toFixed(1)+'% · La correcta: <b>'+correct.toFixed(1)+'%</b> · Promedio = ('+r.inicio+' + '+r.final+') ÷ 2 = '+avg;
+  }
+  document.getElementById('g-rot-score').textContent = gRotCorrect+' de 4';
+
+  if(gRotRound >= 3){
+    next.textContent = 'Ver resultado →';
   }
 }
 
-function changeHire(d){
-  if(gRotDone)return;
-  playSound('click');
-  gRotHire=Math.max(0,Math.min(15,gRotHire+d));
-  updateHireGameDisplay();
-  renderRotGameGrid();
-}
-
-function updateHireGameDisplay(){
-  const hc=document.getElementById('g-hire-count'); if(hc) hc.textContent=gRotHire;
-  const cc=document.getElementById('g-hire-cost'); if(cc) cc.textContent=gFmt(gRotHire*5000);
-  const cr=document.getElementById('g-rot-current'); if(cr) cr.textContent=gRotWorkers+gRotHire;
-}
-
-function simulateHireGame(){
-  if(gRotDone)return;
-  gRotDone=true;
-  const before=gRotWorkers+gRotHire;
-  const normalLoss=Math.floor(before/20);
-  let extra=0;
-  const roll=Math.random()*100;
-  if(roll<3) extra=2; else if(roll<10) extra=1;
-  const totalLost=normalLoss+extra;
-  gRotWorkers=Math.max(0,before-totalLost);
-
-  const g=document.getElementById('g-worker-grid');
-  if(g){
-    const workers=g.querySelectorAll('.worker:not(.gone)');
-    let delay=0;
-    for(let i=workers.length-1;i>=0&&totalLost>0;i--){
-      if(i>=gRotWorkers){
-        ((idx,d)=>{setTimeout(()=>{workers[idx].classList.add('gone');workers[idx].textContent='';},d);})(i,delay);
-        delay+=120;
-      }
-    }
+function nextRotRound(){
+  if(gRotRound >= 3){
+    finishRotGame();
+    return;
   }
+  gRotRound++;
+  document.getElementById('g-rot-next-btn').textContent = 'Siguiente trimestre →';
+  loadRotRound();
+}
 
-  setTimeout(()=>{
-    const cr=document.getElementById('g-rot-current'); if(cr) cr.textContent=gRotWorkers;
-    const l=document.getElementById('g-rot-log');
-    if(l) l.innerHTML='Empezaste con <b>'+before+'</b> · Perdidos: <b>-'+normalLoss+'</b> normales + <b>-'+extra+'</b> azar · Quedan: <b>'+gRotWorkers+' obreros</b>';
-    if(gRotWorkers>=45){
-      scores.rotation=1;
-      const s=document.getElementById('g-rot-stars'); if(s) s.textContent='⭐';
-      saveToLeaderboard(playerName,getTotalStars());
-      showResult('👷','¡Cuadrilla operativa!','⭐',gRotWorkers+' obreros listos para producir.');
-    } else {
-      scores.rotation=0;
-      showResult('🚨','¡Producción colapsó!','☆','Solo quedan '+gRotWorkers+' obreros. Insuficiente.');
-    }
-  },delay+200);
+function finishRotGame(){
+  if(gRotCorrect >= 3){
+    scores.rotation = 1;
+    const s = document.getElementById('g-rot-stars'); if(s) s.textContent = '⭐';
+    saveToLeaderboard(playerName, getTotalStars());
+    showResult('👷','¡Fórmula clásica dominada!','⭐',gRotCorrect+' de 4 correctos. Dominas el cálculo de rotación.');
+  } else {
+    scores.rotation = 0;
+    showResult('📊','¡Sigue practicando!','☆',gRotCorrect+' de 4 correctos. Necesitas 3 para pasar.');
+  }
+}
+
+// ========== ROTATION GAME CALCULATOR ==========
+function calcRotGame(){
+  const i = parseFloat(document.getElementById('g-rot-calc-inicio').value)||0;
+  const f = parseFloat(document.getElementById('g-rot-calc-final').value)||0;
+  const s = parseFloat(document.getElementById('g-rot-calc-salidas').value)||0;
+  const avg = (i + f) / 2;
+  const rot = avg > 0 ? (s / avg) * 100 : 0;
+  document.getElementById('g-rot-calc-prom').textContent = avg;
+  document.getElementById('g-rot-calc-rot').textContent = rot.toFixed(1)+'%';
+}
+
+function useRotCalcAnswer(){
+  const rot = parseFloat(document.getElementById('g-rot-calc-rot').textContent)||0;
+  document.getElementById('g-rot-answer').value = rot;
+  updateRotAnswer();
 }
 
 // ========== QUIZ GAME ==========
@@ -1670,121 +2403,717 @@ function finishQuizGame(){
   else showResult('🤔','Incorrecto','☆','Repasa los indicadores e intenta de nuevo.');
 }
 
-// ========== INVENTORY GAME ==========
-let invProd = 200000;
-let invMoney = 0;
-let invTrim = 0;
-const invTrims = [180000, 220000, 160000, 240000];
-function initInvGame(){
-  invProd = 200000; invMoney = 0; invTrim = 0;
-  document.getElementById('g-inv-prod').textContent = gFmt(invProd);
-  document.getElementById('g-inv-current').textContent = gFmt(200000 + invProd);
-  document.getElementById('g-inv-money').textContent = gFmt(0);
-  document.getElementById('g-inv-trim').textContent = '1 de 4';
-  document.getElementById('g-inv-demand').textContent = gFmt(invTrims[0]);
-  document.getElementById('g-inv-log').textContent = 'Demanda aleatoria del mercado este trimestre.';
-}
-function changeInvProd(delta){
-  playSound('click');
-  invProd = Math.max(0, Math.min(500000, invProd + delta));
-  document.getElementById('g-inv-prod').textContent = gFmt(invProd);
-  document.getElementById('g-inv-current').textContent = gFmt(200000 + invProd);
-}
-function submitInvProd(){
-  if(invTrim >= 4) return;
-  const demand = invTrims[invTrim];
-  const produced = invProd;
-  const sold = Math.min(demand, produced);
-  const leftover = Math.max(0, produced - demand);
-  const shortage = Math.max(0, demand - produced);
-  const revenue = sold * 1.3;
-  const storageCost = leftover * 0.20;
-  const shortageCost = shortage * 0.30;
-  invMoney += revenue - storageCost - shortageCost;
-  invTrim++;
-  if(invTrim < 4){
-    document.getElementById('g-inv-trim').textContent = (invTrim+1)+' de 4';
-    document.getElementById('g-inv-demand').textContent = gFmt(invTrims[invTrim]);
-    document.getElementById('g-inv-money').textContent = gFmt(invMoney);
-    document.getElementById('g-inv-money').className = invMoney >= 0 ? 'tval ok' : 'tval fail';
-    document.getElementById('g-inv-log').textContent = `T${invTrim}: Vendido ${gFmt(sold)} | Almacén sobrante ${gFmt(leftover)} | storage ${gFmt(storageCost)} | gap de venta ${gFmt(shortage)} | cost ${gFmt(shortageCost)}`;
-  } else {
-    document.getElementById('g-inv-money').textContent = gFmt(invMoney);
-    document.getElementById('g-inv-money').className = invMoney >= 0 ? 'tval ok' : 'tval fail';
-    if(invMoney >= 100000){
-      scores.inventory = 1;
-      const s = document.getElementById('g-inv-stars'); if(s) s.textContent = '⭐';
-      saveToLeaderboard(playerName, getTotalStars());
-      showResult('📦','¡Inventario controlado!','⭐',`Dinero final: ${gFmt(invMoney)}. Industrias Tempo sobrevivió.`);
-    } else {
-      scores.inventory = 0;
-      showResult('📦','¡Almacén explotó!','☆',`Dinero final: ${gFmt(invMoney)}. Te quedaste sin mercancía.`);
-    }
-  }
+// ========== INVENTORY SIMULATOR (FREE MODE) ==========
+let invState = {trim:0, inventory:0, money:0, totalStorage:0, totalShortage:0,
+  totalDemand:0, totalSold:0, history:[], config:{}};
+
+const invPresets = {
+  __manufactura: {init:200000, unitCost:100, markup:130, storage:20, shortage:30, demand:180000, demandVar:20, step:20000},
+  __retail: {init:100000, unitCost:50, markup:150, storage:15, shortage:25, demand:120000, demandVar:15, step:10000},
+  __construccion: {init:300000, unitCost:200, markup:120, storage:25, shortage:40, demand:150000, demandVar:30, step:50000},
+  __tenpomatic: {init:200000, unitCost:100, markup:130, storage:20, shortage:30, demand:180000, demandVar:0, step:20000}
+};
+
+function getInvConfig(){
+  return {
+    init: parseFloat(document.getElementById('cfg-inv-init').value)||200000,
+    unitCost: parseFloat(document.getElementById('cfg-inv-unit-cost').value)||100,
+    markup: parseFloat(document.getElementById('cfg-inv-markup').value)||130,
+    storage: parseFloat(document.getElementById('cfg-inv-storage').value)||20,
+    shortage: parseFloat(document.getElementById('cfg-inv-shortage').value)||30,
+    demand: parseFloat(document.getElementById('cfg-inv-demand').value)||180000,
+    demandVar: parseFloat(document.getElementById('cfg-inv-demand-var').value)||20,
+    step: parseFloat(document.getElementById('cfg-inv-step').value)||20000
+  };
 }
 
-// ========== RECEIVABLE GAME ==========
-let rcvMoney = 0;
-let rcvTrim = 0;
-let rcvInvoices = [];
-function initRcvGame(){
-  rcvMoney = 0; rcvTrim = 0;
-  rcvInvoices = [
-    {client:'Cliente A', amount:25000, discount:false},
-    {client:'Cliente B', amount:30000, discount:false},
-    {client:'Cliente C', amount:20000, discount:false},
-    {client:'Cliente D', amount:25000, discount:false},
-  ];
-  renderRcvInvoices();
-  document.getElementById('g-rcv-money').textContent = gFmt(0);
-  document.getElementById('g-rcv-trim').textContent = '1 de 4';
-  document.getElementById('g-rcv-log').textContent = 'Selecciona a qué clientes ofreces descuento.';
+function setInvConfig(cfg){
+  if(!cfg) return;
+  document.getElementById('cfg-inv-init').value = cfg.init??200000;
+  document.getElementById('cfg-inv-unit-cost').value = cfg.unitCost??100;
+  document.getElementById('cfg-inv-markup').value = cfg.markup??130;
+  document.getElementById('cfg-inv-storage').value = cfg.storage??20;
+  document.getElementById('cfg-inv-shortage').value = cfg.shortage??30;
+  document.getElementById('cfg-inv-demand').value = cfg.demand??180000;
+  document.getElementById('cfg-inv-demand-var').value = cfg.demandVar??20;
+  document.getElementById('cfg-inv-step').value = cfg.step??20000;
 }
-function renderRcvInvoices(){
-  const el = document.getElementById('g-rcv-invoices');
+
+function initInvSim(){
+  const cfg = getInvConfig();
+  invState = {trim:0, inventory:cfg.init, money:0, totalStorage:0, totalShortage:0,
+    totalDemand:0, totalSold:0, history:[], config:cfg};
+  document.getElementById('g-inv-trim').textContent = '0';
+  document.getElementById('g-inv-current').textContent = gFmt(cfg.init);
+  document.getElementById('g-inv-demand').textContent = '—';
+  document.getElementById('g-inv-money').textContent = '$0';
+  document.getElementById('g-inv-money').className = 'sli-value';
+  document.getElementById('g-inv-prod-input').value = cfg.init > 0 ? Math.round(cfg.init * 0.5 / cfg.step) * cfg.step : 0;
+  updateInvProdHint();
+  document.getElementById('g-inv-log').innerHTML = '<div class="log-entry"><span class="log-ok">Simulador listo.</span> Configura los parámetros y produce tu primer trimestre.</div>';
+  document.getElementById('inv-dashboard').style.display = 'none';
+  document.getElementById('inv-charts').style.display = 'none';
+  document.getElementById('inv-benchmark').style.display = 'none';
+  document.getElementById('inv-summary').style.display = 'none';
+}
+
+function toggleInvConfig(){
+  const toggle = document.querySelector('.config-toggle');
+  const panel = document.getElementById('inv-config-panel');
+  toggle.classList.toggle('open');
+  panel.classList.toggle('open');
+}
+
+function updateInvLive(){
+  const cfg = getInvConfig();
+  invState.config = cfg;
+  updateInvProdHint();
+}
+
+function updateInvProdHint(){
+  const cfg = getInvConfig();
+  const val = parseFloat(document.getElementById('g-inv-prod-input').value)||0;
+  const units = cfg.unitCost > 0 ? Math.round(val / cfg.unitCost) : 0;
+  document.getElementById('g-inv-prod-hint').textContent = '= ' + units.toLocaleString('en-US') + ' unidades';
+}
+
+function genDemand(base, varPct){
+  if(varPct <= 0) return base;
+  const min = base * (1 - varPct/100);
+  const max = base * (1 + varPct/100);
+  return Math.round(min + Math.random() * (max - min));
+}
+
+function submitInvProd(){
+  playSound('click');
+  const cfg = getInvConfig();
+  const produced = parseFloat(document.getElementById('g-inv-prod-input').value)||0;
+  const demand = genDemand(cfg.demand, cfg.demandVar);
+  const sold = Math.min(demand, invState.inventory + produced);
+  const leftover = Math.max(0, (invState.inventory + produced) - demand);
+  const shortage = Math.max(0, demand - (invState.inventory + produced));
+  const revenue = sold * (cfg.unitCost * cfg.markup / 100);
+  const prodCost = produced * cfg.unitCost;
+  const storageCost = leftover * (cfg.storage / 100);
+  const shortageCost = shortage * (cfg.shortage / 100) * (cfg.unitCost * cfg.markup / 100);
+  const trimProfit = revenue - prodCost - storageCost - shortageCost;
+
+  invState.trim++;
+  invState.inventory = leftover;
+  invState.money += trimProfit;
+  invState.totalStorage += storageCost;
+  invState.totalShortage += shortageCost;
+  invState.totalDemand += demand;
+  invState.totalSold += sold;
+  invState.history.push({trim:invState.trim, demand, sold, leftover, shortage,
+    revenue, prodCost, storageCost, shortageCost, profit:trimProfit, inventory:leftover});
+
+  // Log
+  const log = document.getElementById('g-inv-log');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  const profitClass = trimProfit >= 0 ? 'log-ok' : 'log-fail';
+  entry.innerHTML = `<span class="log-trim">T${invState.trim}</span> — Demanda: ${gFmt(demand)} | Vendido: <span class="log-ok">${gFmt(sold)}</span> | Sobrante: ${gFmt(leftover)} | Faltante: ${shortage > 0 ? '<span class="log-fail">'+gFmt(shortage)+'</span>' : '<span class="log-ok">0</span>'} | Ganancia: <span class="${profitClass}">${(trimProfit<0?'-':'')+gFmt(Math.abs(trimProfit))}</span>`;
+  log.appendChild(entry);
+  log.scrollTop = log.scrollHeight;
+
+  // Update live indicators
+  document.getElementById('g-inv-trim').textContent = invState.trim;
+  document.getElementById('g-inv-current').textContent = gFmt(invState.inventory);
+  document.getElementById('g-inv-demand').textContent = gFmt(demand);
+  const moneyEl = document.getElementById('g-inv-money');
+  moneyEl.textContent = (invState.money<0?'-':'') + gFmt(Math.abs(invState.money));
+  moneyEl.className = 'sli-value ' + (invState.money >= 0 ? 'ok' : 'danger');
+
+  // Color inventory based on level
+  const invEl = document.getElementById('g-inv-current');
+  const invRatio = cfg.demand > 0 ? invState.inventory / cfg.demand : 0;
+  invEl.className = 'sli-value ' + (invRatio > 2 ? 'danger' : invRatio < 0.3 ? 'warn' : 'ok');
+
+  updateInvProdHint();
+  renderInvDashboard();
+}
+
+function stopInvSim(){
+  playSound('click');
+  if(invState.trim === 0) return;
+  const cfg = invState.config;
+  const totalRevenue = invState.history.reduce((s,h)=>s+h.revenue,0);
+  const totalProdCost = invState.history.reduce((s,h)=>s+h.prodCost,0);
+  const netProfit = invState.money;
+  const roi = cfg.init > 0 ? (netProfit / (cfg.init + totalProdCost)) * 100 : 0;
+  const avgInventory = invState.history.reduce((s,h)=>s+h.inventory,0) / (invState.history.length||1);
+  const totalCOGS = totalProdCost;
+  const rotProm = avgInventory > 0 ? totalCOGS / avgInventory : 0;
+  const diasInv = rotProm > 0 ? 365 / rotProm : 0;
+  const ebit = totalRevenue - totalProdCost - invState.totalStorage - invState.totalShortage;
+  const serviceRate = invState.totalDemand > 0 ? (invState.totalSold / invState.totalDemand * 100) : 0;
+
+  const emoji = netProfit > 0 && serviceRate > 70 ? '🎉' : netProfit > 0 ? '📊' : '💀';
+  const title = netProfit > 0 ? '¡Simulación completada!' : 'Pérdida acumulada';
+  const stars = netProfit > 0 && serviceRate > 70 ? '⭐' : '☆';
+
+  const sum = document.getElementById('inv-summary');
+  sum.style.display = 'block';
+  sum.innerHTML = `<div class="sum-emoji">${emoji}</div><h4>${title} ${stars}</h4>
+    <p class="body" style="margin:0 auto; font-size:14px;">${invState.trim} trimestres · Ganancia: ${(netProfit<0?'-':'')+gFmt(Math.abs(netProfit))} · ROI: ${roi.toFixed(1)}% · Tasa servicio: ${serviceRate.toFixed(1)}%</p>`;
+}
+
+function resetInvSim(){
+  playSound('click');
+  initInvSim();
+}
+
+function renderInvDashboard(){
+  const cfg = invState.config;
+  const el = document.getElementById('inv-dashboard');
+  const chartsEl = document.getElementById('inv-charts');
+  const benchEl = document.getElementById('inv-benchmark');
+  el.style.display = 'grid';
+  chartsEl.style.display = 'grid';
+  benchEl.style.display = 'block';
+
+  const totalRevenue = invState.history.reduce((s,h)=>s+h.revenue,0);
+  const totalProdCost = invState.history.reduce((s,h)=>s+h.prodCost,0);
+  const netProfit = invState.money;
+  const roi = cfg.init > 0 ? (netProfit / (cfg.init + totalProdCost)) * 100 : 0;
+  const avgInventory = invState.history.reduce((s,h)=>s+h.inventory,0) / (invState.history.length||1);
+  const rotProm = avgInventory > 0 ? totalProdCost / avgInventory : 0;
+  const diasInv = rotProm > 0 ? 365 / rotProm : 0;
+  const ebit = totalRevenue - totalProdCost - invState.totalStorage - invState.totalShortage;
+  const serviceRate = invState.totalDemand > 0 ? (invState.totalSold / invState.totalDemand * 100) : 0;
+
+  const fmtVal = (v,prefix='$') => (v<0?'-':'') + prefix + gFmt(Math.abs(v)).replace('$','');
+  document.getElementById('dash-net').textContent = fmtVal(netProfit);
+  document.getElementById('dash-net').className = 'dc-val ' + (netProfit>=0?'green':'red');
+  document.getElementById('dash-roi').textContent = roi.toFixed(1)+'%';
+  document.getElementById('dash-roi').className = 'dc-val ' + (roi>=0?'green':'red');
+  document.getElementById('dash-rot').textContent = rotProm.toFixed(1)+'x';
+  document.getElementById('dash-rot').className = 'dc-val ' + (rotProm>=4?'green':rotProm>=2?'amber':'red');
+  document.getElementById('dash-days').textContent = Math.round(diasInv)+'d';
+  document.getElementById('dash-days').className = 'dc-val ' + (diasInv<=90?'green':diasInv<=180?'amber':'red');
+  document.getElementById('dash-ebit').textContent = fmtVal(ebit);
+  document.getElementById('dash-ebit').className = 'dc-val ' + (ebit>=0?'green':'red');
+  document.getElementById('dash-service').textContent = serviceRate.toFixed(1)+'%';
+  document.getElementById('dash-service').className = 'dc-val ' + (serviceRate>=90?'green':serviceRate>=70?'amber':'red');
+  document.getElementById('dash-storage-cost').textContent = fmtVal(invState.totalStorage);
+  document.getElementById('dash-storage-cost').className = 'dc-val amber';
+  document.getElementById('dash-shortage-cost').textContent = fmtVal(invState.totalShortage);
+  document.getElementById('dash-shortage-cost').className = 'dc-val ' + (invState.totalShortage>0?'red':'green');
+
+  // Charts
+  const maxInv = Math.max(...invState.history.map(h=>h.inventory), cfg.demand);
+  const maxProfit = Math.max(...invState.history.map(h=>Math.abs(h.profit)), 1);
+  const chartInv = document.getElementById('chart-inv');
+  const chartProfit = document.getElementById('chart-profit');
+  chartInv.innerHTML = '';
+  chartProfit.innerHTML = '';
+  invState.history.forEach(h => {
+    const bInv = document.createElement('div');
+    bInv.className = 'sim-chart-bar inv';
+    bInv.style.height = (h.inventory / maxInv * 100) + '%';
+    bInv.title = 'T'+h.trim+': '+gFmt(h.inventory);
+    chartInv.appendChild(bInv);
+
+    const bP = document.createElement('div');
+    bP.className = 'sim-chart-bar ' + (h.profit >= 0 ? 'profit' : 'loss');
+    bP.style.height = (Math.abs(h.profit) / maxProfit * 100) + '%';
+    bP.title = 'T'+h.trim+': '+(h.profit<0?'-':'')+gFmt(Math.abs(h.profit));
+    chartProfit.appendChild(bP);
+  });
+
+  // Benchmark
+  const benchFill = document.getElementById('bench-your-rot');
+  const benchPct = Math.min(100, (rotProm / 15) * 100);
+  benchFill.style.width = benchPct + '%';
+  benchFill.querySelector('span').textContent = rotProm.toFixed(1)+'x';
+  benchFill.style.background = rotProm >= 4 && rotProm <= 7 ? 'var(--green)' : rotProm >= 2 ? 'var(--orange)' : 'var(--red)';
+}
+
+// ========== INVENTORY PRESETS ==========
+function getUserPresets(){
+  try { return JSON.parse(localStorage.getItem('tenpomatic_inv_presets')||'{}'); }
+  catch(e) { return {}; }
+}
+
+function saveInvPreset(){
+  const name = prompt('Nombre del preset:');
+  if(!name || !name.trim()) return;
+  const key = 'user_' + name.trim().toLowerCase().replace(/\s+/g,'_');
+  const cfg = getInvConfig();
+  const all = getUserPresets();
+  all[key] = {name: name.trim(), config: cfg};
+  localStorage.setItem('tenpomatic_inv_presets', JSON.stringify(all));
+  refreshInvPresetList();
+  playSound('coin');
+}
+
+function loadInvPreset(){
+  const sel = document.getElementById('inv-preset-select');
+  const val = sel.value;
+  if(!val) return;
+  if(val.startsWith('__')){
+    setInvConfig(invPresets[val]);
+  } else {
+    const all = getUserPresets();
+    if(all[val]) setInvConfig(all[val].config);
+  }
+  initInvSim();
+  playSound('click');
+  sel.value = '';
+}
+
+function deleteInvPresetByKey(key){
+  if(!key || key.startsWith('__')) return;
+  const all = getUserPresets();
+  const name = all[key]?.name || key;
+  if(!confirm('¿Eliminar preset "'+name+'"?')) return;
+  delete all[key];
+  localStorage.setItem('tenpomatic_inv_presets', JSON.stringify(all));
+  refreshInvPresetList();
+  playSound('click');
+}
+
+function refreshInvPresetList(){
+  const sel = document.getElementById('inv-preset-select');
+  if(!sel) return;
+  const userPresets = getUserPresets();
+  // Remove old user options from dropdown
+  Array.from(sel.options).forEach(opt => {
+    if(!opt.value.startsWith('__') && opt.value !== '') sel.remove(opt);
+  });
+  Object.entries(userPresets).forEach(([key, data]) => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = '💾 ' + data.name;
+    sel.appendChild(opt);
+  });
+  renderSavedPresets();
+}
+
+function renderSavedPresets(){
+  const el = document.getElementById('inv-preset-list');
   if(!el) return;
-  el.innerHTML = rcvInvoices.map((inv,i) => `
-    <div class="target-bar" style="cursor:pointer;${inv.discount ? 'border-left:3px solid #10b981;' : ''}" onclick="toggleRcvDiscount(${i})">
-      <span class="tlabel">${inv.client} — ${gFmt(inv.amount)}</span>
-      <span class="tval" style="font-size:12px;color:${inv.discount ? '#10b981' : '#94a3b8'}">${inv.discount ? '✓ Descuento 10%' : 'Sin descuento'}</span>
+  const userPresets = getUserPresets();
+  const entries = Object.entries(userPresets);
+  if(!entries.length){ el.innerHTML = ''; return; }
+  el.innerHTML = entries.map(([key, data]) => `
+    <div class="preset-item">
+      <span class="pi-icon">💾</span>
+      <span class="pi-name">${data.name}</span>
+      <button class="pi-del" onclick="deleteInvPresetByKey('${key}')" title="Eliminar">✕</button>
     </div>
   `).join('');
 }
-function toggleRcvDiscount(i){
+
+// ========== RECEIVABLE SIMULATOR (FREE MODE) ==========
+let rcvState = {trim:0, collected:0, clients:[], history:[], config:{}, totalDiscount:0};
+
+const rcvPresets = {
+  __conservative: {discount:5, pay:80, late:15, nopay:5, latemult:80, goal:85000, trims:4,
+    clients:[{name:'Cliente A',amount:30000},{name:'Cliente B',amount:25000},{name:'Cliente C',amount:20000},{name:'Cliente D',amount:15000}]},
+  __aggressive: {discount:20, pay:60, late:20, nopay:20, latemult:50, goal:70000, trims:4,
+    clients:[{name:'Cliente A',amount:40000},{name:'Cliente B',amount:35000},{name:'Cliente C',amount:25000}]},
+  __manufacturing: {discount:8, pay:75, late:18, nopay:7, latemult:70, goal:90000, trims:6,
+    clients:[{name:'Industria X',amount:50000},{name:'Fábrica Y',amount:40000},{name:'Constructora Z',amount:30000},{name:'Comercial W',amount:20000}]},
+  __tenpomatic: {discount:10, pay:70, late:20, nopay:10, latemult:70, goal:80000, trims:4,
+    clients:[{name:'Cliente A',amount:25000},{name:'Cliente B',amount:30000},{name:'Cliente C',amount:20000},{name:'Cliente D',amount:25000}]}
+};
+
+function getRcvConfig(){
+  return {
+    discount: parseFloat(document.getElementById('cfg-rcv-discount').value)||10,
+    pay: parseFloat(document.getElementById('cfg-rcv-pay').value)||70,
+    late: parseFloat(document.getElementById('cfg-rcv-late').value)||20,
+    nopay: parseFloat(document.getElementById('cfg-rcv-nopay').value)||10,
+    latemult: parseFloat(document.getElementById('cfg-rcv-latemult').value)||70,
+    goal: parseFloat(document.getElementById('cfg-rcv-goal').value)||80000,
+    trims: parseInt(document.getElementById('cfg-rcv-trims').value)||4
+  };
+}
+
+function setRcvConfig(cfg){
+  if(!cfg) return;
+  document.getElementById('cfg-rcv-discount').value = cfg.discount??10;
+  document.getElementById('cfg-rcv-pay').value = cfg.pay??70;
+  document.getElementById('cfg-rcv-late').value = cfg.late??20;
+  document.getElementById('cfg-rcv-nopay').value = cfg.nopay??10;
+  document.getElementById('cfg-rcv-latemult').value = cfg.latemult??70;
+  document.getElementById('cfg-rcv-goal').value = cfg.goal??80000;
+  document.getElementById('cfg-rcv-trims').value = cfg.trims??4;
+  updateRcvProbDisplay();
+}
+
+function updateRcvProbDisplay(){
+  const cfg = getRcvConfig();
+  document.getElementById('rcv-p-pay').textContent = cfg.pay+'%';
+  document.getElementById('rcv-p-late').textContent = cfg.late+'%';
+  document.getElementById('rcv-p-nopay').textContent = cfg.nopay+'%';
+  const sum = cfg.pay + cfg.late + cfg.nopay;
+  const warn = document.getElementById('rcv-prob-warn');
+  warn.classList.toggle('show', sum !== 100);
+  warn.textContent = sum !== 100 ? '⚠️ Las probabilidades suman '+sum+'% (deben ser 100%).' : '';
+}
+
+function initRcvSim(){
+  const cfg = getRcvConfig();
+  rcvState = {trim:0, collected:0, clients:[
+    {name:'Cliente A', amount:25000, discount:false, active:true},
+    {name:'Cliente B', amount:30000, discount:false, active:true},
+    {name:'Cliente C', amount:20000, discount:false, active:true},
+    {name:'Cliente D', amount:25000, discount:false, active:true}
+  ], history:[], config:cfg, totalDiscount:0, totalBad:0, totalLate:0};
+  updateRcvProbDisplay();
+  renderRcvClientList();
+  renderRcvInvoices();
+  updateRcvLiveIndicators();
+  document.getElementById('rcv-round-title').textContent = 'Facturas — Selecciona descuentos';
+  document.getElementById('g-rcv-log').innerHTML = '<div class="log-entry"><span class="log-ok">Simulador listo.</span> Configura clientes y reglas, luego cobra el primer trimestre.</div>';
+  document.getElementById('rcv-dashboard').style.display = 'none';
+  document.getElementById('rcv-charts').style.display = 'none';
+  document.getElementById('rcv-summary').style.display = 'none';
+}
+
+function toggleRcvConfig(){
+  document.querySelector('#tab-jugar .config-toggle, .game-screen .config-toggle')?.classList.toggle('open');
+  document.getElementById('rcv-config-panel')?.classList.toggle('open');
+}
+
+function updateRcvLive(){
+  rcvState.config = getRcvConfig();
+  updateRcvProbDisplay();
+}
+
+// ===== CLIENT MANAGEMENT =====
+function renderRcvClientList(){
+  const el = document.getElementById('rcv-client-list');
+  if(!el) return;
+  el.innerHTML = rcvState.clients.map((c,i) => `
+    <div class="rcv-client-item">
+      <input type="text" class="rcv-cname" value="${c.name}" onchange="updateRcvClient(${i},'name',this.value)" placeholder="Nombre">
+      <input type="number" class="rcv-camount" value="${c.amount}" onchange="updateRcvClient(${i},'amount',this.value)" min="0" step="1000">
+      <button class="rcv-cdel" onclick="removeRcvClient(${i})" title="Eliminar">✕</button>
+    </div>
+  `).join('');
+  updateRcvTotalCartera();
+}
+
+function addRcvClient(){
   playSound('click');
-  rcvInvoices[i].discount = !rcvInvoices[i].discount;
+  rcvState.clients.push({name:'Nuevo Cliente', amount:10000, discount:false, active:true});
+  renderRcvClientList();
   renderRcvInvoices();
 }
+
+function removeRcvClient(i){
+  if(rcvState.clients.length <= 1) return;
+  playSound('click');
+  rcvState.clients.splice(i, 1);
+  renderRcvClientList();
+  renderRcvInvoices();
+}
+
+function updateRcvClient(i, field, val){
+  if(field === 'amount') rcvState.clients[i].amount = parseFloat(val)||0;
+  else rcvState.clients[i].name = val || 'Sin nombre';
+  updateRcvTotalCartera();
+  renderRcvInvoices();
+}
+
+function updateRcvTotalCartera(){
+  const total = rcvState.clients.reduce((s,c) => s + c.amount, 0);
+  const el = document.getElementById('rcv-total-cartera');
+  if(el) el.textContent = gFmt(total);
+}
+
+// ===== INVOICES =====
+function renderRcvInvoices(){
+  const el = document.getElementById('g-rcv-invoices');
+  if(!el) return;
+  el.innerHTML = rcvState.clients.map((c,i) => `
+    <div class="target-bar rcv-invoice-toggle" style="cursor:pointer;${c.discount ? 'border-left:3px solid #10b981;' : ''}" onclick="toggleRcvDiscount(${i})">
+      <span class="tlabel">${c.name} — ${gFmt(c.amount)}</span>
+      <span class="tval" style="font-size:12px;color:${c.discount ? '#10b981' : '#94a3b8'}">${c.discount ? '✓ Descuento '+rcvState.config.discount+'%' : 'Sin descuento'}</span>
+    </div>
+  `).join('');
+}
+
+function toggleRcvDiscount(i){
+  playSound('click');
+  rcvState.clients[i].discount = !rcvState.clients[i].discount;
+  renderRcvInvoices();
+}
+
+// ===== SIMULATION =====
 function submitRcvDecisions(){
-  if(rcvTrim >= 4) return;
-  let collected = 0;
-  rcvInvoices.forEach(inv => {
-    if(inv.discount){
-      collected += inv.amount * 0.90 * 0.85;
+  playSound('click');
+  const cfg = getRcvConfig();
+  const probSum = cfg.pay + cfg.late + cfg.nopay;
+  if(probSum !== 100){
+    alert('Las probabilidades deben sumar 100%. Actualmente suman '+probSum+'%.');
+    return;
+  }
+  if(rcvState.trim >= cfg.trims) return;
+
+  let trimCollected = 0;
+  let trimDiscount = 0;
+  let trimBad = 0;
+  let trimLate = 0;
+  const details = [];
+
+  rcvState.clients.forEach(c => {
+    if(c.discount){
+      const paid = Math.round(c.amount * (1 - cfg.discount/100));
+      trimCollected += paid;
+      trimDiscount += c.amount - paid;
+      details.push({name:c.name, result:'descuento', amount:paid});
     } else {
-      const r = Math.random();
-      if(r < 0.70) collected += inv.amount;
-      else if(r < 0.90) collected += inv.amount * 0.70;
+      const r = Math.random() * 100;
+      if(r < cfg.pay){
+        trimCollected += c.amount;
+        details.push({name:c.name, result:'paga', amount:c.amount});
+      } else if(r < cfg.pay + cfg.late){
+        const paid = Math.round(c.amount * cfg.latemult / 100);
+        trimCollected += paid;
+        trimLate += c.amount - paid;
+        details.push({name:c.name, result:'tarde', amount:paid});
+      } else {
+        trimBad += c.amount;
+        details.push({name:c.name, result:'nopaga', amount:0});
+      }
     }
   });
-  rcvMoney += Math.round(collected);
-  rcvTrim++;
-  if(rcvTrim < 4){
-    document.getElementById('g-rcv-trim').textContent = (rcvTrim+1)+' de 4';
-    document.getElementById('g-rcv-money').textContent = gFmt(rcvMoney);
-    document.getElementById('g-rcv-log').textContent = `T${rcvTrim}: Cobraste ${gFmt(Math.round(collected))} de facturas pendientes.`;
+
+  rcvState.trim++;
+  rcvState.collected += trimCollected;
+  rcvState.totalDiscount += trimDiscount;
+  rcvState.totalBad += trimBad;
+  rcvState.totalLate += trimLate;
+
+  const totalCartera = rcvState.clients.reduce((s,c) => s + c.amount, 0);
+  rcvState.history.push({
+    trim: rcvState.trim, collected: trimCollected, discount: trimDiscount,
+    bad: trimBad, late: trimLate, accumulated: rcvState.collected
+  });
+
+  // Log
+  const log = document.getElementById('g-rcv-log');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry';
+  const detailStr = details.map(d => {
+    const cls = d.result === 'paga' ? 'log-ok' : d.result === 'nopaga' ? 'log-fail' : 'log-warn';
+    const label = d.result === 'paga' ? '✓' : d.result === 'nopaga' ? '✗' : '⏰';
+    return `<span class="${cls}">${label} ${d.name}: ${gFmt(d.amount)}</span>`;
+  }).join(' | ');
+  entry.innerHTML = `<span class="log-trim">T${rcvState.trim}</span> — Cobrado: <span class="log-ok">${gFmt(trimCollected)}</span> · Desc: <span class="log-warn">${gFmt(trimDiscount)}</span> · Incobrable: <span class="log-fail">${gFmt(trimBad)}</span><br>${detailStr}`;
+  log.appendChild(entry);
+  log.scrollTop = log.scrollHeight;
+
+  updateRcvLiveIndicators();
+  renderRcvDashboard();
+
+  // Check if done
+  if(rcvState.trim >= cfg.trims){
+    document.getElementById('rcv-round-title').textContent = '✅ Simulación completada';
   } else {
-    document.getElementById('g-rcv-money').textContent = gFmt(rcvMoney);
-    if(rcvMoney >= 80000){
-      scores.receivable = 1;
-      const s = document.getElementById('g-rcv-stars'); if(s) s.textContent = '⭐';
-      saveToLeaderboard(playerName, getTotalStars());
-      showResult('💳','¡Cobrador experto!','⭐',`Cobraste ${gFmt(rcvMoney)} de $100,000. Grupo Finanzas Plus está feliz.`);
-    } else {
-      scores.receivable = 0;
-      showResult('💳','Cobranza insuficiente','☆',`Solo cobraste ${gFmt(rcvMoney)}. Los clientes no pagaron a tiempo.`);
+    document.getElementById('rcv-round-title').textContent = `Facturas — Trimestre ${rcvState.trim+1}`;
+  }
+}
+
+function updateRcvLiveIndicators(){
+  const cfg = getRcvConfig();
+  const totalCartera = rcvState.clients.reduce((s,c) => s + c.amount, 0);
+  const pending = totalCartera - rcvState.collected - rcvState.totalBad;
+  const eff = totalCartera > 0 ? (rcvState.collected / totalCartera * 100) : 0;
+
+  document.getElementById('g-rcv-trim').textContent = rcvState.trim;
+  const moneyEl = document.getElementById('g-rcv-money');
+  moneyEl.textContent = (rcvState.collected < 0 ? '-' : '') + gFmt(rcvState.collected);
+  moneyEl.className = 'sli-value ' + (rcvState.collected >= cfg.goal ? 'ok' : 'warn');
+
+  const effEl = document.getElementById('g-rcv-eff');
+  effEl.textContent = eff.toFixed(1) + '%';
+  effEl.className = 'sli-value ' + (eff >= 80 ? 'ok' : eff >= 60 ? 'warn' : 'danger');
+
+  const pendEl = document.getElementById('g-rcv-pending');
+  pendEl.textContent = gFmt(Math.max(0, pending));
+  pendEl.className = 'sli-value ' + (pending <= 0 ? 'ok' : 'warn');
+}
+
+function stopRcvSim(){
+  playSound('click');
+  if(rcvState.trim === 0) return;
+  const cfg = rcvState.config;
+  const totalCartera = rcvState.clients.reduce((s,c) => s + c.amount, 0);
+  const eff = totalCartera > 0 ? (rcvState.collected / totalCartera * 100) : 0;
+  const dso = rcvState.trim > 0 ? (365 / (rcvState.collected / totalCartera * (100 / rcvState.trim))) : 0;
+  const roi = totalCartera > 0 ? ((rcvState.collected - rcvState.totalDiscount) / totalCartera * 100) : 0;
+  const goalMet = rcvState.collected >= cfg.goal;
+
+  const emoji = goalMet ? '🎉' : rcvState.collected >= cfg.goal * 0.7 ? '📊' : '💀';
+  const title = goalMet ? '¡Cobranza exitosa!' : 'Cobranza insuficiente';
+  const stars = goalMet ? '⭐' : '☆';
+
+  const sum = document.getElementById('rcv-summary');
+  sum.style.display = 'block';
+  sum.innerHTML = `<div class="sum-emoji">${emoji}</div><h4>${title} ${stars}</h4>
+    <p class="body" style="margin:0 auto; font-size:14px;">${rcvState.trim} trimestres · Cobrado: ${gFmt(rcvState.collected)} de ${gFmt(totalCartera)} · Efectividad: ${eff.toFixed(1)}% · ROI: ${roi.toFixed(1)}%</p>`;
+}
+
+function resetRcvSim(){
+  playSound('click');
+  initRcvSim();
+}
+
+// ===== DASHBOARD =====
+function renderRcvDashboard(){
+  const cfg = rcvState.config;
+  const el = document.getElementById('rcv-dashboard');
+  const chartsEl = document.getElementById('rcv-charts');
+  el.style.display = 'grid';
+  chartsEl.style.display = 'grid';
+
+  const totalCartera = rcvState.clients.reduce((s,c) => s + c.amount, 0);
+  const pending = Math.max(0, totalCartera - rcvState.collected - rcvState.totalBad);
+  const eff = totalCartera > 0 ? (rcvState.collected / totalCartera * 100) : 0;
+  const dso = rcvState.trim > 0 && totalCartera > 0 ? Math.round(365 / (rcvState.collected / totalCartera * (100 / rcvState.trim))) : 0;
+  const roi = totalCartera > 0 ? ((rcvState.collected - rcvState.totalDiscount) / totalCartera * 100) : 0;
+
+  document.getElementById('rcv-dash-total').textContent = gFmt(totalCartera);
+  document.getElementById('rcv-dash-collected').textContent = gFmt(rcvState.collected);
+  document.getElementById('rcv-dash-pending').textContent = gFmt(pending);
+  document.getElementById('rcv-dash-bad').textContent = gFmt(rcvState.totalBad);
+  const effEl = document.getElementById('rcv-dash-eff');
+  effEl.textContent = eff.toFixed(1) + '%';
+  effEl.className = 'dc-val ' + (eff >= 80 ? 'green' : eff >= 60 ? 'amber' : 'red');
+  document.getElementById('rcv-dso').textContent = dso + 'd';
+  document.getElementById('rcv-dso').className = 'dc-val ' + (dso <= 45 ? 'green' : dso <= 90 ? 'amber' : 'red');
+  const roiEl = document.getElementById('rcv-dash-roi');
+  roiEl.textContent = roi.toFixed(1) + '%';
+  roiEl.className = 'dc-val ' + (roi >= 0 ? 'green' : 'red');
+  document.getElementById('rcv-dash-disc').textContent = gFmt(rcvState.totalDiscount);
+
+  // Charts
+  const maxC = Math.max(...rcvState.history.map(h=>h.collected), 1);
+  const chartC = document.getElementById('rcv-chart-collected');
+  chartC.innerHTML = '';
+  rcvState.history.forEach(h => {
+    const b = document.createElement('div');
+    b.className = 'sim-chart-bar profit';
+    b.style.height = (h.collected / maxC * 100) + '%';
+    b.title = 'T'+h.trim+': '+gFmt(h.collected);
+    chartC.appendChild(b);
+  });
+
+  // Composition chart
+  const chartComp = document.getElementById('rcv-chart-comp');
+  chartComp.innerHTML = '';
+  if(rcvState.history.length){
+    const last = rcvState.history[rcvState.history.length - 1];
+    const segments = [
+      {label:'Cobrado', val:last.collected, cls:'profit'},
+      {label:'Descuento', val:last.discount, cls:'cost'},
+      {label:'Incobrable', val:last.bad, cls:'loss'}
+    ];
+    const total = segments.reduce((s,x) => s + x.val, 0) || 1;
+    segments.forEach(seg => {
+      const b = document.createElement('div');
+      b.className = 'sim-chart-bar ' + seg.cls;
+      b.style.height = Math.max(4, (seg.val / total * 100)) + '%';
+      b.title = seg.label+': '+gFmt(seg.val);
+      chartComp.appendChild(b);
+    });
+  }
+}
+
+// ========== RECEIVABLE PRESETS ==========
+function getUserRcvPresets(){
+  try { return JSON.parse(localStorage.getItem('tenpomatic_rcv_presets')||'{}'); }
+  catch(e) { return {}; }
+}
+
+function saveRcvPreset(){
+  const name = prompt('Nombre del preset:');
+  if(!name || !name.trim()) return;
+  const key = 'user_' + name.trim().toLowerCase().replace(/\s+/g,'_');
+  const cfg = getRcvConfig();
+  const clients = rcvState.clients.map(c => ({name:c.name, amount:c.amount}));
+  const all = getUserRcvPresets();
+  all[key] = {name: name.trim(), config: cfg, clients: clients};
+  localStorage.setItem('tenpomatic_rcv_presets', JSON.stringify(all));
+  refreshRcvPresetList();
+  playSound('coin');
+}
+
+function loadRcvPreset(){
+  const sel = document.getElementById('rcv-preset-select');
+  const val = sel.value;
+  if(!val) return;
+  if(val.startsWith('__')){
+    const p = rcvPresets[val];
+    setRcvConfig(p);
+    rcvState.clients = p.clients.map(c => ({...c, discount:false, active:true}));
+  } else {
+    const all = getUserRcvPresets();
+    if(all[val]){
+      setRcvConfig(all[val].config);
+      rcvState.clients = (all[val].clients||[]).map(c => ({...c, discount:false, active:true}));
     }
   }
+  rcvState.trim = 0; rcvState.collected = 0; rcvState.history = [];
+  rcvState.totalDiscount = 0; rcvState.totalBad = 0; rcvState.totalLate = 0;
+  renderRcvClientList();
+  renderRcvInvoices();
+  updateRcvLiveIndicators();
+  document.getElementById('rcv-dashboard').style.display = 'none';
+  document.getElementById('rcv-charts').style.display = 'none';
+  document.getElementById('rcv-summary').style.display = 'none';
+  document.getElementById('rcv-round-title').textContent = 'Facturas — Selecciona descuentos';
+  document.getElementById('g-rcv-log').innerHTML = '<div class="log-entry"><span class="log-ok">Preset cargado.</span> Produzca el primer trimestre.</div>';
+  playSound('click');
+  sel.value = '';
+}
+
+function deleteRcvPresetByKey(key){
+  if(!key || key.startsWith('__')) return;
+  const all = getUserRcvPresets();
+  const name = all[key]?.name || key;
+  if(!confirm('¿Eliminar preset "'+name+'"?')) return;
+  delete all[key];
+  localStorage.setItem('tenpomatic_rcv_presets', JSON.stringify(all));
+  refreshRcvPresetList();
+  playSound('click');
+}
+
+function refreshRcvPresetList(){
+  const sel = document.getElementById('rcv-preset-select');
+  if(!sel) return;
+  const userPresets = getUserRcvPresets();
+  Array.from(sel.options).forEach(opt => {
+    if(!opt.value.startsWith('__') && opt.value !== '') sel.remove(opt);
+  });
+  Object.entries(userPresets).forEach(([key, data]) => {
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.textContent = '💾 ' + data.name;
+    sel.appendChild(opt);
+  });
+  renderSavedRcvPresets();
+}
+
+function renderSavedRcvPresets(){
+  const el = document.getElementById('rcv-preset-list');
+  if(!el) return;
+  const userPresets = getUserRcvPresets();
+  const entries = Object.entries(userPresets);
+  if(!entries.length){ el.innerHTML = ''; return; }
+  el.innerHTML = entries.map(([key, data]) => `
+    <div class="preset-item">
+      <span class="pi-icon">💾</span>
+      <span class="pi-name">${data.name}</span>
+      <button class="pi-del" onclick="deleteRcvPresetByKey('${key}')" title="Eliminar">✕</button>
+    </div>
+  `).join('');
 }
 
 // ========== GLOSSARY DATA — INVENTARIOS ==========
@@ -1906,6 +3235,17 @@ function animateInvBars(){
       setTimeout(() => { bar.style.width = target; }, 200);
     }
   });
+}
+
+// ========== MINI SIMULATOR: ROTACIÓN CLÁSICA DE PERSONAL ==========
+function calcRotClasica(){
+  const inicio = parseFloat(document.getElementById('sim-rot-inicio').value) || 0;
+  const final = parseFloat(document.getElementById('sim-rot-final').value) || 0;
+  const salidas = parseFloat(document.getElementById('sim-rot-salidas').value) || 0;
+  const promedio = (inicio + final) / 2;
+  const pct = promedio > 0 ? (salidas / promedio) * 100 : 0;
+  document.getElementById('sim-rot-prom').textContent = promedio.toFixed(1);
+  document.getElementById('sim-rot-pct').textContent = pct.toFixed(1) + '%';
 }
 
 // ========== MINI SIMULATOR: INVENTORY DAYS ==========
